@@ -1,0 +1,94 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Balle du casse-brique : posée sur la raquette au départ, lancée avec Espace.
+/// Rebonds gérés par la physique 2D (matériau rebondissant), vitesse maintenue constante.
+/// L'angle de rebond sur la raquette dépend du point d'impact.
+/// </summary>
+[RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
+public class Ball : MonoBehaviour
+{
+    [Tooltip("Vitesse constante de la balle (unités/s)")]
+    public float speed = 8f;
+
+    [Tooltip("Angle max de rebond sur la raquette (degrés)")]
+    public float maxBounceAngle = 60f;
+
+    [Tooltip("Raquette de départ (la balle y est collée avant le lancement)")]
+    public Transform paddle;
+
+    [Tooltip("Décalage de la balle au-dessus de la raquette quand elle est collée")]
+    public Vector2 stuckOffset = new Vector2(0f, 0.8f);
+
+    private Rigidbody2D rb;
+    private bool stuck = true;
+
+    public bool IsStuck => stuck;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.gravityScale = 0f;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        rb.freezeRotation = true;
+    }
+
+    void Start()
+    {
+        StickToPaddle();
+    }
+
+    void Update()
+    {
+        if (stuck && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            Launch();
+    }
+
+    void FixedUpdate()
+    {
+        if (stuck) return;
+        // Vitesse constante : on renormalise à chaque frame physique.
+        if (rb.linearVelocity.sqrMagnitude > 0.01f)
+            rb.linearVelocity = rb.linearVelocity.normalized * speed;
+    }
+
+    /// <summary>Colle la balle sur la raquette et l'immobilise.</summary>
+    public void StickToPaddle()
+    {
+        stuck = true;
+        rb.linearVelocity = Vector2.zero;
+        if (paddle != null)
+            transform.position = (Vector2)paddle.position + stuckOffset;
+    }
+
+    /// <summary>Lance la balle vers le haut (légèrement aléatoire).</summary>
+    public void Launch()
+    {
+        if (!stuck) return;
+        stuck = false;
+        float angle = Random.Range(-20f, 20f) * Mathf.Deg2Rad;
+        Vector2 dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+        rb.linearVelocity = dir * speed;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (stuck) return;
+
+        var paddleCtrl = collision.collider.GetComponent<Paddle>();
+        if (paddleCtrl != null)
+        {
+            // Angle de rebond selon le point d'impact sur la raquette.
+            float halfWidth = 1f;
+            var box = collision.collider.GetComponent<BoxCollider2D>();
+            if (box != null) halfWidth = box.size.x * 0.5f * collision.transform.lossyScale.x;
+
+            float rel = Mathf.Clamp((transform.position.x - collision.transform.position.x) / halfWidth, -1f, 1f);
+            float angle = rel * maxBounceAngle * Mathf.Deg2Rad;
+            Vector2 dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)); // toujours vers le haut
+            rb.linearVelocity = dir * speed;
+        }
+    }
+}

@@ -1,0 +1,167 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>
+/// Construit l'étape 2 du casse-brique dans SampleScene :
+/// raquette, balle, grille de briques, GameManager + HUD, branchements physiques.
+/// Lancer en batchmode :
+/// Unity.exe -batchmode -quit -projectPath . -executeMethod Etape2SceneBuilder.Build
+/// </summary>
+public static class Etape2SceneBuilder
+{
+    private const string ScenePath = "Assets/Scenes/SampleScene.unity";
+
+    // Tailles
+    private static readonly Vector2 PaddleSize = new Vector2(2f, 0.5f);
+    private static readonly Vector2 BrickSize = new Vector2(2.2f, 0.8f);
+    private const float BrickGap = 0.1f;
+    private const int BrickCols = 8;
+    private const int BrickRows = 4;
+    private const float BallDiameter = 0.6f;
+
+    [MenuItem("CasseBrique/Build Etape 2 (raquette + balle + briques)")]
+    public static void BuildMenu() => Build();
+
+    public static void Build()
+    {
+        var scene = EditorSceneManager.OpenScene(ScenePath);
+
+        // --- Matériau physique rebondissant (perte d'énergie nulle) ---
+        System.IO.Directory.CreateDirectory("Assets/Physics");
+        var bouncy = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>("Assets/Physics/Bouncy.physicsMaterial2D");
+        if (bouncy == null)
+        {
+            bouncy = new PhysicsMaterial2D("Bouncy") { bounciness = 1f, friction = 0f };
+            AssetDatabase.CreateAsset(bouncy, "Assets/Physics/Bouncy.physicsMaterial2D");
+        }
+
+        // --- Sprites builtin persistants (blanc rectangulaire + cercle) ---
+        var rectSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        var circleSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+
+        // Murs et deathzone : rebondissent / déclenchent
+        foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
+        {
+            var wall = GameObject.Find(wallName);
+            if (wall == null) { Debug.LogError("Mur introuvable : " + wallName); continue; }
+            var col = wall.GetComponent<BoxCollider2D>();
+            if (col != null) col.sharedMaterial = bouncy;
+        }
+        var deathZone = GameObject.Find("DeathZone");
+        if (deathZone != null)
+        {
+            var dzCol = deathZone.GetComponent<BoxCollider2D>();
+            if (dzCol != null) dzCol.isTrigger = true;
+            if (deathZone.GetComponent<DeathZone>() == null) deathZone.AddComponent<DeathZone>();
+        }
+
+        // --- Raquette ---
+        var paddle = CreateSprite("Raquette", rectSprite, new Vector3(0f, -5f, 0f), PaddleSize,
+            new Color(0.3f, 0.6f, 1f));
+        paddle.AddComponent<BoxCollider2D>();
+        var paddleRb = paddle.AddComponent<Rigidbody2D>();
+        paddleRb.bodyType = RigidbodyType2D.Kinematic;
+        paddleRb.gravityScale = 0f;
+        paddle.AddComponent<Paddle>();
+
+        // --- Balle ---
+        var ball = CreateSprite("Balle", circleSprite, new Vector3(0f, -4.2f, 0f),
+            new Vector2(BallDiameter, BallDiameter), Color.white);
+        var ballCol = ball.AddComponent<CircleCollider2D>();
+        ballCol.radius = 0.5f;
+        ballCol.sharedMaterial = bouncy;
+        var ballRb = ball.AddComponent<Rigidbody2D>();
+        ballRb.bodyType = RigidbodyType2D.Dynamic;
+        ballRb.gravityScale = 0f;
+        ballRb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        var ballCtrl = ball.AddComponent<Ball>();
+        ballCtrl.paddle = paddle.transform;
+
+        // --- Briques ---
+        var bricksParent = new GameObject("Briques");
+        Color[] rowColors =
+        {
+            new Color(0.95f, 0.3f, 0.3f),  // rouge
+            new Color(0.95f, 0.6f, 0.2f),  // orange
+            new Color(0.95f, 0.9f, 0.25f), // jaune
+            new Color(0.35f, 0.85f, 0.4f), // vert
+        };
+        float stepX = BrickSize.x + BrickGap;
+        float stepY = BrickSize.y + BrickGap;
+        float startX = -(BrickCols - 1) * stepX * 0.5f;
+        float startY = 4.8f;
+        for (int row = 0; row < BrickRows; row++)
+        {
+            for (int col = 0; col < BrickCols; col++)
+            {
+                var pos = new Vector3(startX + col * stepX, startY - row * stepY, 0f);
+                var brick = CreateSprite($"Brique_{row}_{col}", rectSprite, pos, BrickSize, rowColors[row]);
+                brick.transform.SetParent(bricksParent.transform, true);
+                brick.AddComponent<BoxCollider2D>();
+                var b = brick.AddComponent<Brick>();
+                b.points = (BrickRows - row) * 10;
+            }
+        }
+
+        // --- GameManager + HUD ---
+        var gmGo = new GameObject("GameManager");
+        var gm = gmGo.AddComponent<GameManager>();
+        gm.ball = ballCtrl;
+
+        var canvasGo = new GameObject("HUD", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var canvas = canvasGo.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        var scaler = canvasGo.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+
+        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        gm.scoreText = CreateText(canvasGo.transform, font, "ScoreText", "Score : 0", 28,
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), TextAnchor.UpperLeft);
+        gm.livesText = CreateText(canvasGo.transform, font, "LivesText", "Vies : 3", 28,
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -20f), TextAnchor.UpperRight);
+        gm.messageText = CreateText(canvasGo.transform, font, "MessageText", "", 48,
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), TextAnchor.MiddleCenter);
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        AssetDatabase.SaveAssets();
+        Debug.Log("Etape 2 construite : raquette, balle, " + (BrickCols * BrickRows) + " briques, HUD.");
+    }
+
+    private static GameObject CreateSprite(string name, Sprite sprite, Vector3 pos, Vector2 size, Color color)
+    {
+        var go = new GameObject(name);
+        go.transform.position = pos;
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        sr.color = color;
+        // Le sprite builtin fait 1 unité : on scale pour obtenir la taille voulue.
+        Vector2 spriteUnits = sprite.rect.size / sprite.pixelsPerUnit;
+        go.transform.localScale = new Vector3(size.x / spriteUnits.x, size.y / spriteUnits.y, 1f);
+        return go;
+    }
+
+    private static Text CreateText(Transform parent, Font font, string name, string content, int fontSize,
+        Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, TextAnchor alignment)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+        go.transform.SetParent(parent, false);
+        var rt = (RectTransform)go.transform;
+        rt.anchorMin = anchorMin;
+        rt.anchorMax = anchorMax;
+        rt.anchoredPosition = anchoredPos;
+        var text = go.GetComponent<Text>();
+        text.font = font;
+        text.text = content;
+        text.fontSize = fontSize;
+        text.color = Color.white;
+        text.alignment = alignment;
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
+        text.verticalOverflow = VerticalWrapMode.Overflow;
+        return text;
+    }
+}
