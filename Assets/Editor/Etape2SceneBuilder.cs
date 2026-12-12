@@ -36,6 +36,11 @@ public static class Etape2SceneBuilder
             if (existing != null) Object.DestroyImmediate(existing);
         }
 
+        // Le groupe "Murs" avait un offset (1.1, 0.4) : on le remet à zéro pour
+        // des murs symétriques (faces intérieures à x = ±9.5, deathzone centrée).
+        var murs = GameObject.Find("Murs");
+        if (murs != null) murs.transform.localPosition = Vector3.zero;
+
         // --- Matériau physique rebondissant (perte d'énergie nulle) ---
         System.IO.Directory.CreateDirectory("Assets/Physics");
         var bouncy = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>("Assets/Physics/Bouncy.physicsMaterial2D");
