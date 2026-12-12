@@ -11,6 +11,11 @@ labels: bug
 **Comportement attendu**
 
 
+**Critères d'acceptation** (obligatoire — l'agent QA rapportera ✅ PASS / ❌ FAIL pour chacun)
+- [ ] CA-1 : le bug n'est plus reproductible (repro ci-dessous)
+- [ ] CA-2 : aucun nouveau bug régression (tests QA headless au vert)
+- [ ] CA-3 : le build Windows embarque la correction
+
 **Capture d'écran / vidéo**
 
 

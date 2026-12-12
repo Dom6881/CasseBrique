@@ -173,6 +173,8 @@ public static class Etape2SceneBuilder
 
         // --- GameManager + HUD ---
         var gmGo = new GameObject("GameManager");
+        var fx = gmGo.AddComponent<FxAssets>();
+        fx.softTexture = glowSprite != null ? glowSprite.texture : null;
         var gm = gmGo.AddComponent<GameManager>();
         gm.ball = ballCtrl;
 

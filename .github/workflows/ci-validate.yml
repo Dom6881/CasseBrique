@@ -1,0 +1,22 @@
+# CI de validation rapide (sans Unity) : vérifie la cohérence du projet.
+# Tourne sur chaque push/PR vers main.
+name: CI - Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Contrôles de cohérence Assets
+        run: node .github/scripts/validate-assets.js

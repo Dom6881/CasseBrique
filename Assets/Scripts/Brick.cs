@@ -38,7 +38,7 @@ public class Brick : MonoBehaviour
         }
     }
 
-    /// <summary>Explosion de particules de la couleur de la brique.</summary>
+    /// <summary>Explosion de particules multi-couleurs (couleur brique ↔ blanc), texture douce.</summary>
     private void SpawnBurst(Color color)
     {
         var go = new GameObject("Burst");
@@ -46,12 +46,23 @@ public class Brick : MonoBehaviour
         var ps = go.AddComponent<ParticleSystem>();
 
         var main = ps.main;
-        main.startColor = color;
-        main.startLifetime = 0.6f;
-        main.startSpeed = 5f;
-        main.startSize = 0.25f;
-        main.gravityModifier = 0.5f;
-        main.maxParticles = 30;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.startLifetime = 0.7f;
+        main.startSpeed = 6f;
+        main.startSize = new ParticleSystem.MinMaxCurve(0.22f, 0.38f); // tailles variées
+        main.gravityModifier = 0.4f;
+        main.maxParticles = 60;
+        // Multi-couleur : chaque particule démarre entre la couleur de la brique et le blanc
+        main.startColor = new ParticleSystem.MinMaxGradient(Color.white, color);
+
+        // Fondu en fin de vie (alpha 1 -> 0)
+        var colOverLifetime = ps.colorOverLifetime;
+        colOverLifetime.enabled = true;
+        var grad = new Gradient();
+        grad.SetKeys(
+            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(color, 1f) },
+            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.5f), new GradientAlphaKey(0f, 1f) });
+        colOverLifetime.color = grad;
 
         // Taille décroissante pendant la vie de la particule
         var sizeOverLifetime = ps.sizeOverLifetime;
@@ -60,39 +71,18 @@ public class Brick : MonoBehaviour
 
         var emission = ps.emission;
         emission.rateOverTime = 0;
-        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 30) });
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 45) }); // 45 particules en un éclair
 
         var shape = ps.shape;
         shape.shapeType = ParticleSystemShapeType.Box;
         shape.scale = new Vector3(2f, 0.8f, 0.1f);
 
-        // Texture "cercle dégradé" pour des particules douces (générée à la volée)
+        // Texture douce (cercle dégradé) via FxAssets (assignée dans la scène, donc OK en build)
         var renderer = ps.GetComponent<ParticleSystemRenderer>();
-        renderer.material.mainTexture = GetSoftCircleTexture();
+        if (FxAssets.Instance != null && FxAssets.Instance.softTexture != null)
+            renderer.material.mainTexture = FxAssets.Instance.softTexture;
 
         ps.Play();
-        Destroy(go, 1.5f); // nettoie le GameObject après la fin des particules
-    }
-
-    private static Texture2D softCircleTexture;
-
-    private static Texture2D GetSoftCircleTexture()
-    {
-        if (softCircleTexture != null) return softCircleTexture;
-        const int size = 64;
-        softCircleTexture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        var pixels = new Color[size * size];
-        for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                float dx = (x - size / 2f + 0.5f) / (size / 2f);
-                float dy = (y - size / 2f + 0.5f) / (size / 2f);
-                float d = Mathf.Sqrt(dx * dx + dy * dy);
-                float a = Mathf.Clamp01(1f - d); // dégradé radial
-                pixels[y * size + x] = new Color(1f, 1f, 1f, a * a);
-            }
-        softCircleTexture.SetPixels(pixels);
-        softCircleTexture.Apply();
-        return softCircleTexture;
+        Destroy(go, 2f); // nettoie le GameObject après la fin des particules
     }
 }

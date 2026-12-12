@@ -1,0 +1,54 @@
+# CI Unity : build le player Windows et suit les builds.
+# Secrets requis sur le repo (Settings → Secrets → Actions) :
+#   UNITY_EMAIL, UNITY_PASSWORD, UNITY_LICENSE (licence Unity Pro/Personal serial ou fichier .ulf encodé)
+# Voir https://github.com/game-ci/documentation/blob/master/README.md
+name: CI - Unity Build Windows
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Windows (StandaloneWindows64)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          targetPlatform: StandaloneWindows64
+          buildName: CasseBrique
+          buildsPath: BuildsWin
+
+      - name: Upload artifact du build (PR)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CasseBrique-Windows-PR-${{ github.event.pull_request.number }}
+          path: BuildsWin
+
+      - name: Upload artifact + release traçable (main)
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CasseBrique-Windows-${{ github.sha }}
+          path: BuildsWin
+
+      - name: Commentaire de suivi du build sur la PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `🔨 Build CI Windows OK pour \`${context.sha.slice(0,7)}\` — artifact \`CasseBrique-Windows-PR-${context.issue.number}\` téléchargeable dans l'onglet Actions.`
+            });

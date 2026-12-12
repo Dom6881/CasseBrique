@@ -11,7 +11,15 @@ labels: enhancement
 **Solution souhaitée**
 
 
-**Alternatives envisagées**
+**Maquette / capture** (si UI)
+
+
+**Critères d'acceptation** (obligatoire — l'agent QA rapportera ✅ PASS / ❌ FAIL pour chacun)
+- [ ] CA-1 : ...
+- [ ] CA-2 : ...
+- [ ] CA-3 : ...
+
+**Hors périmètre**
 
 
 **Priorité** (Must / Should / Nice)

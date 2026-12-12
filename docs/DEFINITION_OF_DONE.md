@@ -1,0 +1,58 @@
+# ✅ Définition de « Fait » (Definition of Done) — CasseBrique
+
+Une issue / feature n'est **terminée** que lorsque **tous** les critères ci-dessous sont remplis. Aucun raccourci : une PR qui ne coche pas toute la checklist ne merge pas.
+
+## 🎯 Les 5 critères de « fait »
+
+### 1. Code sur branche + PR vers `main`
+- Travail sur une branche dédiée (`feature/...`, `fix/...`), **jamais de push direct sur `main`**.
+- Une PR = un sujet. La description de la PR se termine par **`Closes #N`** (fermeture automatique de l'issue à la fusion).
+- Le code compile sans erreur ni warning bloquant dans Unity 6000.6.
+
+### 2. Tests QA headless au vert
+- L'agent **🧪 QA (`qa-testeur`)** lance les tests headless (Unity `-batchmode -nographics`, playmode auto via `DiagRunner`) sur une **copie scratch** du projet.
+- Livrable : un **rapport ✅ PASS / ❌ FAIL par critère d'acceptation (CA-1, CA-2, ...)** de l'issue — pas un verdict global.
+- **Tous les CA doivent être ✅.** Tout ❌ = bug = nouvelle issue GitHub (label `bug`) avec repro, attendu, actuel, sévérité.
+
+### 3. Build Windows régénéré et testé
+- `Builds/CasseBrique.exe` est régénéré via :
+  ```bash
+  Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod BuildPlayerScript.Build
+  ```
+- Le build est **testé à la main** (pas seulement dans l'éditeur) : lancement, jeu, HUD visible, sprites/polices embarqués, Échap pour quitter.
+- Pièges connus à vérifier systématiquement : sprite non embarqué, police absente du build, HUD invisible hors éditeur.
+
+### 4. README / maquette à jour
+- `README.md` reflète la fonctionnalité livrée (fonctionnalités, contrôles, commandes utiles).
+- Si la feature touche à l'UI/design : la maquette dans `docs/maquettes/` est à jour et validée **avant** le code.
+
+### 5. Issue fermée via « Closes #N »
+- L'issue est fermée automatiquement par la PR (`Closes #N` dans la description), après revue et merge.
+- L'issue ne ferme que quand les 4 critères précédents sont remplis.
+
+---
+
+## 📋 Checklist copiable (à coller dans la PR)
+
+```markdown
+## Définition de « fait » — check
+- [ ] Code sur branche dédiée, PR vers `main` (un sujet par PR)
+- [ ] Description de la PR terminée par `Closes #N`
+- [ ] Compilation Unity sans erreur
+- [ ] Rapport QA headless : ✅ PASS sur **chaque** critère d'acceptation de l'issue
+  - [ ] CA-1 : ...
+  - [ ] CA-2 : ...
+  - [ ] CA-3 : ...
+- [ ] Aucun ❌ / aucune régression dans le rapport QA
+- [ ] Build Windows (`Builds/CasseBrique.exe`) régénéré via `BuildPlayerScript.Build`
+- [ ] Build testé à la main (HUD visible, sprites/polices embarqués, Échap OK)
+- [ ] README.md à jour
+- [ ] Maquette `docs/maquettes/` à jour (si UI/design)
+- [ ] Issue #N fermée par le merge
+```
+
+## 🚫 Ce qui n'est PAS « fait »
+- « Ça marche dans l'éditeur » sans build testé.
+- Un rapport QA global « OK » sans ✅/❌ par critère d'acceptation.
+- Une PR sans `Closes #N`.
+- Un merge avec un ❌ ouvert dans le rapport QA.
