@@ -159,7 +159,10 @@ public static class Etape2SceneBuilder
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
 
-        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        // Police embarquée dans le projet (Assets/Fonts) : les ressources builtin
+        // (LegacyRuntime.ttf) ne sont PAS incluses dans les builds player.
+        var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Inter-Regular.ttf");
+        if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         gm.scoreText = CreateText(canvasGo.transform, font, "ScoreText", "Score : 0", 28,
             new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), TextAnchor.UpperLeft);
         gm.livesText = CreateText(canvasGo.transform, font, "LivesText", "Vies : 3", 28,

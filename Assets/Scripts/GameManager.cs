@@ -33,7 +33,10 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+        if (Keyboard.current == null) return;
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            Application.Quit(); // quitte le jeu (dans l'éditeur : quitte le mode Play)
+        if (Keyboard.current.rKey.wasPressedThisFrame)
             Restart();
     }
 
