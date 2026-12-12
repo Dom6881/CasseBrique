@@ -144,39 +144,17 @@ public static class Etape2SceneBuilder
         haloSr.color = new Color(0.81f, 0.91f, 1f, 0.6f);
         haloSr.sortingOrder = -1;
 
-        // --- Briques ---
-        var bricksParent = new GameObject("Briques");
-        Color[] rowColors =
-        {
-            new Color(0.95f, 0.3f, 0.3f),  // rouge
-            new Color(0.95f, 0.6f, 0.2f),  // orange
-            new Color(0.95f, 0.9f, 0.25f), // jaune
-            new Color(0.35f, 0.85f, 0.4f), // vert
-            new Color(0.4f, 0.5f, 0.95f),  // bleu
-        };
-        float stepX = BrickSize.x + BrickGap;
-        float stepY = BrickSize.y + BrickGap;
-        float startX = -(BrickCols - 1) * stepX * 0.5f;
-        float startY = 4.8f;
-        for (int row = 0; row < BrickRows; row++)
-        {
-            for (int col = 0; col < BrickCols; col++)
-            {
-                var pos = new Vector3(startX + col * stepX, startY - row * stepY, 0f);
-                var brick = CreateSprite($"Brique_{row}_{col}", roundedSprite, pos, BrickSize, rowColors[row]);
-                brick.transform.SetParent(bricksParent.transform, true);
-                brick.AddComponent<BoxCollider2D>();
-                var b = brick.AddComponent<Brick>();
-                b.points = (BrickRows - row) * 10;
-            }
-        }
+        // --- Briques : générées au runtime par LevelManager (niveaux, issue #4) ---
 
-        // --- GameManager + HUD ---
+        // --- GameManager + LevelManager + HUD ---
         var gmGo = new GameObject("GameManager");
         var fx = gmGo.AddComponent<FxAssets>();
         fx.softTexture = glowSprite != null ? glowSprite.texture : null;
         var gm = gmGo.AddComponent<GameManager>();
         gm.ball = ballCtrl;
+        var lm = gmGo.AddComponent<LevelManager>();
+        lm.brickSprite = roundedSprite;
+        lm.ball = ballCtrl;
 
         var canvasGo = new GameObject("HUD", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = canvasGo.GetComponent<Canvas>();
@@ -195,6 +173,7 @@ public static class Etape2SceneBuilder
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(500f, 60f), new Vector2(1f, 1f), TextAnchor.UpperRight);
         gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter);
+        lm.messageText = gm.messageText;
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);

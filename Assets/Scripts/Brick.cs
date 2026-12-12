@@ -24,6 +24,7 @@ public class Brick : MonoBehaviour
             hitPoints--;
             if (hitPoints <= 0)
             {
+                if (LevelManager.Instance != null) LevelManager.Instance.BrickDestroyed();
                 if (GameManager.Instance != null) GameManager.Instance.AddScore(points);
                 SpawnBurst(sr.color); // particules de la couleur de la brique
                 Sfx.Play(180f, 0.15f); // destruction : son grave
