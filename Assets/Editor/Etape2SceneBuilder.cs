@@ -54,20 +54,30 @@ public static class Etape2SceneBuilder
         var rectSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
         var circleSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
 
-        // Sprite blanc plein (pas de bordure 9-slice) pour que les briques se touchent visuellement
-        var whiteTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Sprites/White16.asset");
-        if (whiteTex == null)
+        // Sprite blanc plein (pas de bordure 9-slice) pour que les briques se touchent visuellement.
+        // On passe par un vrai PNG importe (pas un .asset Texture2D) pour etre sur que le build l'embarque.
+        const string spritePath = "Assets/Sprites/White16.png";
+        if (AssetDatabase.LoadAssetAtPath<Sprite>(spritePath) == null)
         {
             System.IO.Directory.CreateDirectory("Assets/Sprites");
-            whiteTex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
+            var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
             var pixels = new Color[16 * 16];
             for (int i = 0; i < pixels.Length; i++) pixels[i] = Color.white;
-            whiteTex.SetPixels(pixels);
-            whiteTex.Apply();
-            AssetDatabase.CreateAsset(whiteTex, "Assets/Sprites/White16.asset");
+            tex.SetPixels(pixels);
+            tex.Apply();
+            System.IO.File.WriteAllBytes(spritePath, tex.EncodeToPNG());
+            AssetDatabase.ImportAsset(spritePath, ImportAssetOptions.ForceUpdate);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(spritePath);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spritePixelsPerUnit = 16;
+            importer.SaveAndReimport();
         }
-        var plainSprite = Sprite.Create(whiteTex, new Rect(0, 0, 16, 16), new Vector2(0.5f, 0.5f), 16f);
-        AssetDatabase.AddObjectToAsset(plainSprite, whiteTex);
+        var plainSprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+        if (plainSprite == null)
+        {
+            Debug.LogError("Sprite blanc introuvable : " + spritePath);
+            return;
+        }
 
         // Murs et deathzone : rebondissent / déclenchent
         foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
