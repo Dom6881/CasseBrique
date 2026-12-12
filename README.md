@@ -68,6 +68,8 @@ Le projet avance avec une petite équipe d'agents IA, chacun un rôle :
 
 Les agents QA/PO travaillent sur une **copie scratch** du projet quand l'éditeur est ouvert.
 
+Les définitions formelles des agents sont dans [`.vibe/agents/`](.vibe/agents/) (`dev.toml`, `qa.toml`, `po-design.toml`) — même format que le projet periple.
+
 ## 📋 Voir aussi
 
 - Les issues ouvertes : bugs connus et évolutions prévues
