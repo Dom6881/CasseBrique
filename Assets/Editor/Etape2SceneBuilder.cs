@@ -17,10 +17,10 @@ public static class Etape2SceneBuilder
     // Tailles
     private static readonly Vector2 PaddleSize = new Vector2(2f, 0.5f);
     private static readonly Vector2 BrickSize = new Vector2(2.2f, 0.8f);
-    private const float BrickGap = 0.1f;
+    private const float BrickGap = 0f;
     private const int BrickCols = 8;
-    private const int BrickRows = 4;
-    private const float BallDiameter = 0.6f;
+    private const int BrickRows = 5;
+    private const float BallDiameter = 0.4f;
 
     [MenuItem("CasseBrique/Build Etape 2 (raquette + balle + briques)")]
     public static void BuildMenu() => Build();
@@ -54,6 +54,21 @@ public static class Etape2SceneBuilder
         var rectSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
         var circleSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
 
+        // Sprite blanc plein (pas de bordure 9-slice) pour que les briques se touchent visuellement
+        var whiteTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Sprites/White16.asset");
+        if (whiteTex == null)
+        {
+            System.IO.Directory.CreateDirectory("Assets/Sprites");
+            whiteTex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
+            var pixels = new Color[16 * 16];
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = Color.white;
+            whiteTex.SetPixels(pixels);
+            whiteTex.Apply();
+            AssetDatabase.CreateAsset(whiteTex, "Assets/Sprites/White16.asset");
+        }
+        var plainSprite = Sprite.Create(whiteTex, new Rect(0, 0, 16, 16), new Vector2(0.5f, 0.5f), 16f);
+        AssetDatabase.AddObjectToAsset(plainSprite, whiteTex);
+
         // Murs et deathzone : rebondissent / déclenchent
         foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
         {
@@ -71,7 +86,7 @@ public static class Etape2SceneBuilder
         }
 
         // --- Raquette ---
-        var paddle = CreateSprite("Raquette", rectSprite, new Vector3(0f, -5f, 0f), PaddleSize,
+        var paddle = CreateSprite("Raquette", plainSprite, new Vector3(0f, -5f, 0f), PaddleSize,
             new Color(0.3f, 0.6f, 1f));
         paddle.AddComponent<BoxCollider2D>();
         var paddleRb = paddle.AddComponent<Rigidbody2D>();
@@ -103,6 +118,7 @@ public static class Etape2SceneBuilder
             new Color(0.95f, 0.6f, 0.2f),  // orange
             new Color(0.95f, 0.9f, 0.25f), // jaune
             new Color(0.35f, 0.85f, 0.4f), // vert
+            new Color(0.4f, 0.5f, 0.95f),  // bleu
         };
         float stepX = BrickSize.x + BrickGap;
         float stepY = BrickSize.y + BrickGap;
@@ -113,7 +129,7 @@ public static class Etape2SceneBuilder
             for (int col = 0; col < BrickCols; col++)
             {
                 var pos = new Vector3(startX + col * stepX, startY - row * stepY, 0f);
-                var brick = CreateSprite($"Brique_{row}_{col}", rectSprite, pos, BrickSize, rowColors[row]);
+                var brick = CreateSprite($"Brique_{row}_{col}", plainSprite, pos, BrickSize, rowColors[row]);
                 brick.transform.SetParent(bricksParent.transform, true);
                 brick.AddComponent<BoxCollider2D>();
                 var b = brick.AddComponent<Brick>();
