@@ -164,11 +164,11 @@ public static class Etape2SceneBuilder
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Inter-Regular.ttf");
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         gm.scoreText = CreateText(canvasGo.transform, font, "ScoreText", "Score : 0", 28,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), TextAnchor.UpperLeft);
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), new Vector2(500f, 60f), TextAnchor.UpperLeft);
         gm.livesText = CreateText(canvasGo.transform, font, "LivesText", "Vies : 3", 28,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -20f), TextAnchor.UpperRight);
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(500f, 60f), TextAnchor.UpperRight);
         gm.messageText = CreateText(canvasGo.transform, font, "MessageText", "", 48,
-            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), TextAnchor.MiddleCenter);
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), TextAnchor.MiddleCenter);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
@@ -190,7 +190,7 @@ public static class Etape2SceneBuilder
     }
 
     private static Text CreateText(Transform parent, Font font, string name, string content, int fontSize,
-        Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, TextAnchor alignment)
+        Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta, TextAnchor alignment)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Text));
         go.transform.SetParent(parent, false);
@@ -198,6 +198,7 @@ public static class Etape2SceneBuilder
         rt.anchorMin = anchorMin;
         rt.anchorMax = anchorMax;
         rt.anchoredPosition = anchoredPos;
+        rt.sizeDelta = sizeDelta; // indispensable : un RectTransform créé en code fait 0x0 sinon
         var text = go.GetComponent<Text>();
         text.font = font;
         text.text = content;
