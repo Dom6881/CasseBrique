@@ -15,6 +15,9 @@ public class Ball : MonoBehaviour
     [Tooltip("Angle max de rebond sur la raquette (degrés)")]
     public float maxBounceAngle = 60f;
 
+    [Tooltip("Composante verticale minimale (évite les trajectoires purement horizontales qui bloquent la balle)")]
+    public float minVerticalSpeed = 2.5f;
+
     [Tooltip("Raquette de départ (la balle y est collée avant le lancement)")]
     public Transform paddle;
 
@@ -49,9 +52,18 @@ public class Ball : MonoBehaviour
     void FixedUpdate()
     {
         if (stuck) return;
-        // Vitesse constante : on renormalise à chaque frame physique.
-        if (rb.linearVelocity.sqrMagnitude > 0.01f)
-            rb.linearVelocity = rb.linearVelocity.normalized * speed;
+        // Vitesse constante + composante verticale minimale (anti-blocage horizontal)
+        Vector2 v = rb.linearVelocity;
+        if (v.sqrMagnitude > 0.01f)
+        {
+            v = v.normalized * speed;
+            if (Mathf.Abs(v.y) < minVerticalSpeed)
+            {
+                v.y = (v.y >= 0f ? 1f : -1f) * minVerticalSpeed;
+                v = v.normalized * speed;
+            }
+            rb.linearVelocity = v;
+        }
     }
 
     /// <summary>Colle la balle sur la raquette et l'immobilise.</summary>
