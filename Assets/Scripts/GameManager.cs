@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         UpdateHUD();
+        SetMessage("Appuie sur Espace pour lancer");
     }
 
     void Update()
@@ -42,7 +43,10 @@ public class GameManager : MonoBehaviour
         UpdateHUD();
 
         if (FindObjectsByType<Brick>(FindObjectsSortMode.None).Length == 0)
+        {
             SetMessage("GAGNÉ ! Appuie sur R pour rejouer");
+            Sfx.Play(880f, 0.3f); // victoire : aigu
+        }
     }
 
     public void LoseLife()
@@ -52,7 +56,14 @@ public class GameManager : MonoBehaviour
         ball.StickToPaddle(); // la balle retourne sur la raquette
 
         if (lives <= 0)
+        {
             SetMessage("PERDU ! Appuie sur R pour rejouer");
+            Sfx.Play(140f, 0.4f); // défaite : grave long
+        }
+        else
+        {
+            Sfx.Play(200f, 0.15f); // perte de vie : mi-grave
+        }
     }
 
     public void Restart()
@@ -70,5 +81,10 @@ public class GameManager : MonoBehaviour
     private void SetMessage(string msg)
     {
         if (messageText != null) messageText.text = msg;
+    }
+
+    public void ClearMessage()
+    {
+        SetMessage("");
     }
 }

@@ -68,6 +68,8 @@ public class Ball : MonoBehaviour
     {
         if (!stuck) return;
         stuck = false;
+        Sfx.Play(440f, 0.1f); // son de lancement
+        if (GameManager.Instance != null) GameManager.Instance.ClearMessage();
         float angle = Random.Range(-20f, 20f) * Mathf.Deg2Rad;
         Vector2 dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
         rb.linearVelocity = dir * speed;
@@ -80,6 +82,7 @@ public class Ball : MonoBehaviour
         var paddleCtrl = collision.collider.GetComponent<Paddle>();
         if (paddleCtrl != null)
         {
+            Sfx.Play(300f); // rebond raquette : grave
             // Angle de rebond selon le point d'impact sur la raquette.
             float halfWidth = 1f;
             var box = collision.collider.GetComponent<BoxCollider2D>();
@@ -89,6 +92,10 @@ public class Ball : MonoBehaviour
             float angle = rel * maxBounceAngle * Mathf.Deg2Rad;
             Vector2 dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)); // toujours vers le haut
             rb.linearVelocity = dir * speed;
+        }
+        else if (collision.collider.GetComponent<Brick>() == null)
+        {
+            Sfx.Play(700f); // rebond mur : aigu (les briques ont leur propre son)
         }
     }
 }
