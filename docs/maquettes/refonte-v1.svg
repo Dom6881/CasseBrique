@@ -118,10 +118,10 @@
   <rect x="586" y="652" width="108" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
 
   <!-- HUD : pastille sombre derrière le texte pour la lisibilité -->
-  <rect x="84"  y="30" width="220" height="40" rx="12" fill="#000000" opacity="0.35"/>
-  <text x="104" y="58" font-size="26" font-weight="bold" fill="#ffffff">Score : 0</text>
-  <rect x="976" y="30" width="220" height="40" rx="12" fill="#000000" opacity="0.35"/>
-  <text x="1176" y="58" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="end">Vies : 3</text>
+  <rect x="84"  y="24" width="220" height="34" rx="12" fill="#000000" opacity="0.35"/>
+  <text x="104" y="49" font-size="24" font-weight="bold" fill="#ffffff">Score : 0</text>
+  <rect x="976" y="24" width="220" height="34" rx="12" fill="#000000" opacity="0.35"/>
+  <text x="1176" y="49" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="end">Vies : 3</text>
   <text x="640" y="400" font-size="34" font-weight="bold" fill="#eaf4ff" text-anchor="middle" opacity="0.95">Appuie sur Espace pour lancer</text>
 
   <!-- Légende -->

@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Maquette CasseBrique v1</title><style>html,body{margin:0;background:#111}body{display:flex;justify-content:center;align-items:center;min-height:100vh}svg{width:100%;height:auto;max-height:100vh;display:block}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <!-- Fond dégradé sombre -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#1b2a4a"/>
+    </linearGradient>
+    <!-- Lueur de la balle -->
+    <radialGradient id="ballGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#cfe8ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#cfe8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ballCore" cx="0.35" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bcd6ff"/>
+    </radialGradient>
+    <!-- Briques : dégradé vertical + haut légèrement plus clair -->
+    <linearGradient id="brickShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.25" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+    <!-- Murs主题 : sombre avec liseré cyan -->
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22335c"/>
+      <stop offset="1" stop-color="#16223f"/>
+    </linearGradient>
+    <!-- Raquette -->
+    <linearGradient id="paddle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa2ff"/>
+      <stop offset="1" stop-color="#2f6fe0"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <!-- Murs : gauche / droite / haut (faces intérieures ~ x=64 et x=1216, haut y=20) -->
+  <rect x="0"   y="0"   width="64"    height="720" fill="url(#wall)"/>
+  <rect x="1216" y="0"  width="64"    height="720" fill="url(#wall)"/>
+  <rect x="0"   y="0"   width="1280"  height="20"  fill="url(#wall)"/>
+  <rect x="64"  y="0"   width="4"     height="720" fill="#39d0ff" opacity="0.55"/>
+  <rect x="1212" y="0"  width="4"     height="720" fill="#39d0ff" opacity="0.55"/>
+  <rect x="0"   y="16"  width="1280"  height="4"   fill="#39d0ff" opacity="0.55"/>
+  <!-- DeathZone : ligne rouge discrète en bas -->
+  <rect x="64" y="700" width="1152" height="4" fill="#ff5d5d" opacity="0.5"/>
+
+  <!-- Briques 8 x 5, coins arrondis, avec reflet -->
+  <g>
+    <!-- ligne 1 rouge -->
+    <g fill="#e84d4d">
+      <rect x="104" y="46"  width="141" height="34" rx="7"/><rect x="104" y="46"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="249" y="46"  width="141" height="34" rx="7"/><rect x="249" y="46"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="394" y="46"  width="141" height="34" rx="7"/><rect x="394" y="46"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="539" y="46"  width="141" height="34" rx="7"/><rect x="539" y="46"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="684" y="46"  width="141" height="34" rx="7"/><rect x="684" y="46"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="829" y="46"  width="141" height="34" rx="7"/><rect x="829" y="46"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="974" y="46"  width="141" height="34" rx="7"/><rect x="974" y="46"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="1119" y="46" width="141" height="34" rx="7"/><rect x="1119" y="46" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+    </g>
+    <!-- ligne 2 orange -->
+    <g fill="#f29a38">
+      <rect x="104" y="84"  width="141" height="34" rx="7"/><rect x="104" y="84"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="249" y="84"  width="141" height="34" rx="7"/><rect x="249" y="84"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="394" y="84"  width="141" height="34" rx="7"/><rect x="394" y="84"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="539" y="84"  width="141" height="34" rx="7"/><rect x="539" y="84"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="684" y="84"  width="141" height="34" rx="7"/><rect x="684" y="84"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="829" y="84"  width="141" height="34" rx="7"/><rect x="829" y="84"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="974" y="84"  width="141" height="34" rx="7"/><rect x="974" y="84"  width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="1119" y="84" width="141" height="34" rx="7"/><rect x="1119" y="84" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+    </g>
+    <!-- ligne 3 jaune -->
+    <g fill="#f2d13d">
+      <rect x="104" y="122" width="141" height="34" rx="7"/><rect x="104" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="249" y="122" width="141" height="34" rx="7"/><rect x="249" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="394" y="122" width="141" height="34" rx="7"/><rect x="394" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="539" y="122" width="141" height="34" rx="7"/><rect x="539" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="684" y="122" width="141" height="34" rx="7"/><rect x="684" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="829" y="122" width="141" height="34" rx="7"/><rect x="829" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="974" y="122" width="141" height="34" rx="7"/><rect x="974" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="1119" y="122" width="141" height="34" rx="7"/><rect x="1119" y="122" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+    </g>
+    <!-- ligne 4 vert -->
+    <g fill="#59d668">
+      <rect x="104" y="160" width="141" height="34" rx="7"/><rect x="104" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="249" y="160" width="141" height="34" rx="7"/><rect x="249" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="394" y="160" width="141" height="34" rx="7"/><rect x="394" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="539" y="160" width="141" height="34" rx="7"/><rect x="539" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="684" y="160" width="141" height="34" rx="7"/><rect x="684" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="829" y="160" width="141" height="34" rx="7"/><rect x="829" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="974" y="160" width="141" height="34" rx="7"/><rect x="974" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="1119" y="160" width="141" height="34" rx="7"/><rect x="1119" y="160" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+    </g>
+    <!-- ligne 5 bleu -->
+    <g fill="#6680f2">
+      <rect x="104" y="198" width="141" height="34" rx="7"/><rect x="104" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="249" y="198" width="141" height="34" rx="7"/><rect x="249" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="394" y="198" width="141" height="34" rx="7"/><rect x="394" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="539" y="198" width="141" height="34" rx="7"/><rect x="539" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="684" y="198" width="141" height="34" rx="7"/><rect x="684" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="829" y="198" width="141" height="34" rx="7"/><rect x="829" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="974" y="198" width="141" height="34" rx="7"/><rect x="974" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+      <rect x="1119" y="198" width="141" height="34" rx="7"/><rect x="1119" y="198" width="141" height="34" rx="7" fill="url(#brickShine)"/>
+    </g>
+  </g>
+
+  <!-- Balle avec halo -->
+  <circle cx="640" cy="640" r="26" fill="url(#ballGlow)"/>
+  <circle cx="640" cy="640" r="11" fill="url(#ballCore)"/>
+
+  <!-- Raquette coins arrondis + ombre portée -->
+  <rect x="586" y="656" width="108" height="18" rx="9" fill="#000000" opacity="0.35" filter="url(#soft)"/>
+  <rect x="586" y="652" width="108" height="18" rx="9" fill="url(#paddle)"/>
+  <rect x="586" y="652" width="108" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+
+  <!-- HUD : pastille sombre derrière le texte pour la lisibilité -->
+  <rect x="84"  y="24" width="220" height="34" rx="12" fill="#000000" opacity="0.35"/>
+  <text x="104" y="49" font-size="24" font-weight="bold" fill="#ffffff">Score : 0</text>
+  <rect x="976" y="24" width="220" height="34" rx="12" fill="#000000" opacity="0.35"/>
+  <text x="1176" y="49" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="end">Vies : 3</text>
+  <text x="640" y="400" font-size="34" font-weight="bold" fill="#eaf4ff" text-anchor="middle" opacity="0.95">Appuie sur Espace pour lancer</text>
+
+  <!-- Légende -->
+  <text x="640" y="706" font-size="13" fill="#7f93c4" text-anchor="middle">Maquette v1 — refonte design (issue #2) : fond dégradé sombre, murs avec liseré cyan, briques à coins arrondis + reflet, balle avec halo, raquette arrondie, HUD sur pastille sombre</text>
+</svg>
+</body></html>
