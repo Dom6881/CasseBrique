@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         UpdateHUD();
-        SetMessage("Appuie sur Espace pour lancer");
+        // Le message de lancement est géré par LevelManager (niveau 1)
     }
 
     void Update()
@@ -45,11 +45,8 @@ public class GameManager : MonoBehaviour
         score += points;
         UpdateHUD();
 
-        if (FindObjectsByType<Brick>(FindObjectsSortMode.None).Length == 0)
-        {
-            SetMessage("GAGNÉ ! Appuie sur R pour rejouer");
-            Sfx.Play(880f, 0.3f); // victoire : aigu
-        }
+        if (LevelManager.Instance != null && LevelManager.Instance.remainingBricks <= 0)
+            LevelManager.Instance.NextLevel(); // plus de briques -> niveau suivant (issue #4)
     }
 
     public void LoseLife()
@@ -60,7 +57,7 @@ public class GameManager : MonoBehaviour
 
         if (lives <= 0)
         {
-            SetMessage("PERDU ! Appuie sur R pour rejouer");
+            SetMessage($"PERDU ! Score : {score} — R pour rejouer");
             Sfx.Play(140f, 0.4f); // défaite : grave long
         }
         else
