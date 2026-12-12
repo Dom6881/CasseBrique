@@ -7,7 +7,9 @@ public class DeathZone : MonoBehaviour
 {
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.GetComponent<Ball>() != null && GameManager.Instance != null)
+        var ball = other.GetComponent<Ball>();
+        // On ignore la balle tant qu'elle est collée à la raquette (évite les triggers en boucle au reset).
+        if (ball != null && !ball.IsStuck && GameManager.Instance != null)
             GameManager.Instance.LoseLife();
     }
 }

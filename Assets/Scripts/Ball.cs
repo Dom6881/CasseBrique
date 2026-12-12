@@ -19,7 +19,7 @@ public class Ball : MonoBehaviour
     public Transform paddle;
 
     [Tooltip("Décalage de la balle au-dessus de la raquette quand elle est collée")]
-    public Vector2 stuckOffset = new Vector2(0f, 0.8f);
+    public Vector2 stuckOffset = new Vector2(0f, 0.55f);
 
     private Rigidbody2D rb;
     private bool stuck = true;

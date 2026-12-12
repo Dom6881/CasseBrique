@@ -29,6 +29,13 @@ public static class Etape2SceneBuilder
     {
         var scene = EditorSceneManager.OpenScene(ScenePath);
 
+        // Idempotent : on supprime une éventuelle construction précédente.
+        foreach (var n in new[] { "Raquette", "Balle", "Briques", "GameManager", "HUD" })
+        {
+            var existing = GameObject.Find(n);
+            if (existing != null) Object.DestroyImmediate(existing);
+        }
+
         // --- Matériau physique rebondissant (perte d'énergie nulle) ---
         System.IO.Directory.CreateDirectory("Assets/Physics");
         var bouncy = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>("Assets/Physics/Bouncy.physicsMaterial2D");
@@ -71,7 +78,9 @@ public static class Etape2SceneBuilder
         var ball = CreateSprite("Balle", circleSprite, new Vector3(0f, -4.2f, 0f),
             new Vector2(BallDiameter, BallDiameter), Color.white);
         var ballCol = ball.AddComponent<CircleCollider2D>();
-        ballCol.radius = 0.5f;
+        // Le rayon du collider est en unités locales : on le divise par l'échelle
+        // pour obtenir un rayon monde = BallDiameter / 2 (le sprite fait 0.6, pas 3).
+        ballCol.radius = (BallDiameter * 0.5f) / ball.transform.localScale.x;
         ballCol.sharedMaterial = bouncy;
         var ballRb = ball.AddComponent<Rigidbody2D>();
         ballRb.bodyType = RigidbodyType2D.Dynamic;
@@ -79,6 +88,7 @@ public static class Etape2SceneBuilder
         ballRb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         var ballCtrl = ball.AddComponent<Ball>();
         ballCtrl.paddle = paddle.transform;
+        ballCtrl.stuckOffset = new Vector2(0f, PaddleSize.y * 0.5f + BallDiameter * 0.5f);
 
         // --- Briques ---
         var bricksParent = new GameObject("Briques");
