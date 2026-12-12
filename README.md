@@ -50,10 +50,14 @@ Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod BuildPlayer
 
 ### Workflow GitHub
 
-- **Branches** : une branche par sujet (`feature/...`, `fix/...`), PR vers `main`, jamais de push direct sur `main`
-- **Issues** : chaque bug / évolution a un ticket (voir templates dans `.github/ISSUE_TEMPLATE/`)
-  - labels : `bug`, `enhancement`, `design`, `good first issue`
+- **Branches** : une branche par sujet (`feat/...`, `fix/...`, `chore/...`), PR vers `main`, jamais de push direct sur `main`
+- **Issues** : chaque bug / évolution a un ticket (voir templates dans `.github/ISSUE_TEMPLATE/`), **créé avant le code**
+  - templates avec **critères d'acceptation** : l'agent QA rapporte ✅ PASS / ❌ FAIL par critère
+  - labels : `bug`, `enhancement`, `design`
   - une PR qui livre un ticket se termine par `Closes #N` dans sa description
+- **Definition of Done** : voir [docs/DEFINITION_OF_DONE.md](docs/DEFINITION_OF_DONE.md) (code + PR + tests QA headless au vert + build testé + doc à jour + issue fermée)
+- **Rétros** : [docs/RETRO.md](docs/RETRO.md) à chaque jalon
+- **CI/CD** : `.github/workflows/` — `ci-validate.yml` (contrôles de cohérence Assets, sans Unity) tourne sur chaque PR ; `unity-build.yml` build le player Windows et poste le résultat en commentaire de PR (nécessite les secrets `UNITY_EMAIL` / `UNITY_PASSWORD` / `UNITY_LICENSE`)
 - **README** à jour à chaque évolution
 
 ## 🤖 La squad (agents)
