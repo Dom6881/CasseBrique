@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+// (la refonte design #2 utilise les sprites importés RoundedWhite.png / Glow.png)
+
 /// <summary>
 /// Construit l'étape 2 du casse-brique dans SampleScene :
 /// raquette, balle, grille de briques, GameManager + HUD, branchements physiques.
@@ -17,7 +19,7 @@ public static class Etape2SceneBuilder
     // Tailles
     private static readonly Vector2 PaddleSize = new Vector2(2f, 0.5f);
     private static readonly Vector2 BrickSize = new Vector2(2.2f, 0.8f);
-    private const float BrickGap = 0f;
+    private const float BrickGap = 0.05f; // petite marge comme sur la maquette (coins arrondis)
     private const int BrickCols = 8;
     private const int BrickRows = 5;
     private const float BallDiameter = 0.4f;
@@ -79,6 +81,14 @@ public static class Etape2SceneBuilder
             return;
         }
 
+        // Sprites de la refonte design (issue #2) : coins arrondis + halo radial
+        var roundedSprite = EnsureImportedSprite("Assets/Sprites/RoundedWhite.png", 64);
+        var glowSprite = EnsureImportedSprite("Assets/Sprites/Glow.png", 128);
+
+        // Fond sombre (maquette : #0b1026)
+        var cam = Camera.main;
+        if (cam != null) cam.backgroundColor = new Color(0.043f, 0.063f, 0.15f);
+
         // Murs et deathzone : rebondissent / déclenchent
         foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
         {
@@ -86,6 +96,8 @@ public static class Etape2SceneBuilder
             if (wall == null) { Debug.LogError("Mur introuvable : " + wallName); continue; }
             var col = wall.GetComponent<BoxCollider2D>();
             if (col != null) col.sharedMaterial = bouncy;
+            var sr = wall.GetComponent<SpriteRenderer>();
+            if (sr != null) sr.color = new Color(0.13f, 0.2f, 0.36f); // #22335c
         }
         var deathZone = GameObject.Find("DeathZone");
         if (deathZone != null)
@@ -93,11 +105,13 @@ public static class Etape2SceneBuilder
             var dzCol = deathZone.GetComponent<BoxCollider2D>();
             if (dzCol != null) dzCol.isTrigger = true;
             if (deathZone.GetComponent<DeathZone>() == null) deathZone.AddComponent<DeathZone>();
+            var dzSr = deathZone.GetComponent<SpriteRenderer>();
+            if (dzSr != null) dzSr.color = new Color(1f, 0.36f, 0.36f, 0.25f); // ligne rouge discrète
         }
 
         // --- Raquette ---
-        var paddle = CreateSprite("Raquette", plainSprite, new Vector3(0f, -5f, 0f), PaddleSize,
-            new Color(0.3f, 0.6f, 1f));
+        var paddle = CreateSprite("Raquette", roundedSprite, new Vector3(0f, -5f, 0f), PaddleSize,
+            new Color(0.36f, 0.64f, 1f)); // dégradé bleu approximé par la couleur
         paddle.AddComponent<BoxCollider2D>();
         var paddleRb = paddle.AddComponent<Rigidbody2D>();
         paddleRb.bodyType = RigidbodyType2D.Kinematic;
@@ -120,6 +134,16 @@ public static class Etape2SceneBuilder
         ballCtrl.paddle = paddle.transform;
         ballCtrl.stuckOffset = new Vector2(0f, PaddleSize.y * 0.5f + BallDiameter * 0.5f);
 
+        // Halo lumineux autour de la balle (maquette : dégradé radial)
+        var halo = new GameObject("Halo");
+        halo.transform.SetParent(ball.transform, false);
+        halo.transform.localPosition = Vector3.zero;
+        halo.transform.localScale = new Vector3(2.6f, 2.6f, 1f);
+        var haloSr = halo.AddComponent<SpriteRenderer>();
+        haloSr.sprite = glowSprite;
+        haloSr.color = new Color(0.81f, 0.91f, 1f, 0.6f);
+        haloSr.sortingOrder = -1;
+
         // --- Briques ---
         var bricksParent = new GameObject("Briques");
         Color[] rowColors =
@@ -139,7 +163,7 @@ public static class Etape2SceneBuilder
             for (int col = 0; col < BrickCols; col++)
             {
                 var pos = new Vector3(startX + col * stepX, startY - row * stepY, 0f);
-                var brick = CreateSprite($"Brique_{row}_{col}", plainSprite, pos, BrickSize, rowColors[row]);
+                var brick = CreateSprite($"Brique_{row}_{col}", roundedSprite, pos, BrickSize, rowColors[row]);
                 brick.transform.SetParent(bricksParent.transform, true);
                 brick.AddComponent<BoxCollider2D>();
                 var b = brick.AddComponent<Brick>();
@@ -163,17 +187,32 @@ public static class Etape2SceneBuilder
         // (LegacyRuntime.ttf) ne sont PAS incluses dans les builds player.
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Inter-Regular.ttf");
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        gm.scoreText = CreateText(canvasGo.transform, font, "ScoreText", "Score : 0", 28,
+        gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 28,
             new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), new Vector2(500f, 60f), new Vector2(0f, 1f), TextAnchor.UpperLeft);
-        gm.livesText = CreateText(canvasGo.transform, font, "LivesText", "Vies : 3", 28,
+        gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 28,
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(500f, 60f), new Vector2(1f, 1f), TextAnchor.UpperRight);
-        gm.messageText = CreateText(canvasGo.transform, font, "MessageText", "", 48,
+        gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
         Debug.Log("Etape 2 construite : raquette, balle, " + (BrickCols * BrickRows) + " briques, HUD.");
+    }
+
+    /// <summary>Importe un PNG en sprite (type Sprite, PPU) s'il ne l'est pas déjà, et le charge.</summary>
+    private static Sprite EnsureImportedSprite(string path, int ppu)
+    {
+        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        if (importer != null && (importer.textureType != TextureImporterType.Sprite || Mathf.Abs(importer.spritePixelsPerUnit - ppu) > 0.01f))
+        {
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spritePixelsPerUnit = ppu;
+            importer.SaveAndReimport();
+        }
+        var s = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        if (s == null) Debug.LogError("Sprite introuvable : " + path);
+        return s;
     }
 
     private static GameObject CreateSprite(string name, Sprite sprite, Vector3 pos, Vector2 size, Color color)
@@ -189,9 +228,26 @@ public static class Etape2SceneBuilder
         return go;
     }
 
-    private static Text CreateText(Transform parent, Font font, string name, string content, int fontSize,
+    private static Text CreateText(Transform parent, Sprite pillSprite, Font font, string name, string content, int fontSize,
         Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta, Vector2 pivot, TextAnchor alignment)
     {
+        // Pastille sombre derrière le texte (lisibilité, maquette v2)
+        if (pillSprite != null)
+        {
+            var bg = new GameObject(name + "Bg", typeof(RectTransform), typeof(Image));
+            bg.transform.SetParent(parent, false);
+            var brt = (RectTransform)bg.transform;
+            brt.anchorMin = anchorMin;
+            brt.anchorMax = anchorMax;
+            brt.anchoredPosition = anchoredPos;
+            brt.pivot = pivot;
+            brt.sizeDelta = sizeDelta + new Vector2(48f, 16f);
+            var img = bg.GetComponent<Image>();
+            img.sprite = pillSprite;
+            img.color = new Color(0f, 0f, 0f, 0.35f);
+            img.type = Image.Type.Simple;
+        }
+
         var go = new GameObject(name, typeof(RectTransform), typeof(Text));
         go.transform.SetParent(parent, false);
         var rt = (RectTransform)go.transform;
