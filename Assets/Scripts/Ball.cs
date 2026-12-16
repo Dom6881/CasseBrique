@@ -45,8 +45,14 @@ public class Ball : MonoBehaviour
 
     void Update()
     {
-        if (stuck && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
-            Launch();
+        if (stuck)
+        {
+            // La balle collée suit la raquette en temps réel
+            if (paddle != null)
+                transform.position = (Vector2)paddle.position + stuckOffset;
+            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+                Launch();
+        }
     }
 
     void FixedUpdate()
