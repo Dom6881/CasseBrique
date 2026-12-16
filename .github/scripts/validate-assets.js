@@ -47,6 +47,7 @@ const PACKAGE_GUIDS = new Set([
   'a97c105638bdf8b4a8650670310a4cd3',
   'fe87c0e1cc204ed48ad3b37840f39efc',
   '311925a002f4447b3a28927169b83ea6',
+  'e19747de3f5aca642ab2be37e372fb86', // UnityEngine.UI.Outline (ajouté issue #30 liseré HUD)
 ]);
 const knownGuids = new Set();
 function collectGuids(dir) {
