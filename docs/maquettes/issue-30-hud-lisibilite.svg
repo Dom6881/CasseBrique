@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2120" viewBox="0 0 1280 2120" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#1b2a4a"/>
+    </linearGradient>
+    <radialGradient id="ballGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#cfe8ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#cfe8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ballCore" cx="0.35" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bcd6ff"/>
+    </radialGradient>
+    <linearGradient id="brickShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.25" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22335c"/>
+      <stop offset="1" stop-color="#16223f"/>
+    </linearGradient>
+    <linearGradient id="paddle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa2ff"/>
+      <stop offset="1" stop-color="#2f6fe0"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <!-- Fond de scène réutilisable (zone de jeu 1280x720, 60 px/u) -->
+    <g id="scene">
+      <rect x="0" y="0" width="1280" height="720" fill="url(#bg)"/>
+      <rect x="0" y="0" width="1280" height="24" fill="url(#wall)"/>
+      <rect x="0" y="0" width="70" height="720" fill="url(#wall)"/>
+      <rect x="1210" y="0" width="70" height="720" fill="url(#wall)"/>
+      <rect x="66" y="0" width="4" height="720" fill="#39d0ff" opacity="0.55"/>
+      <rect x="1210" y="0" width="4" height="720" fill="#39d0ff" opacity="0.55"/>
+      <rect x="0" y="20" width="1280" height="4" fill="#39d0ff" opacity="0.55"/>
+      <rect x="70" y="712" width="1140" height="4" fill="#ff5d5d" opacity="0.5"/>
+      <g class="briques"></g>
+      <circle cx="640" cy="633" r="20" fill="url(#ballGlow)"/>
+      <circle cx="640" cy="633" r="9" fill="url(#ballCore)"/>
+      <rect x="595" y="664" width="90" height="24" rx="10" fill="#000000" opacity="0.35" filter="url(#soft)"/>
+      <rect x="595" y="648" width="90" height="24" rx="10" fill="url(#paddle)"/>
+      <rect x="595" y="648" width="90" height="11" rx="5" fill="#ffffff" opacity="0.25"/>
+      <text x="640" y="420" font-size="32" font-weight="bold" fill="#eaf4ff" text-anchor="middle" opacity="0.95">Appuie sur Espace pour lancer</text>
+    </g>
+  </defs>
+
+  <!-- ================= PANNEAU 1 : AVANT (actuel) ================= -->
+  <rect x="0" y="0" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="20" font-size="15" font-weight="bold" fill="#ffb3b3" text-anchor="middle">AVANT — HUD actuel (Etape2SceneBuilder.cs : pastille noir α0.35, Inter 28px, offset (20,-20) canvas)</text>
+  <g transform="translate(0,30)">
+    <use href="#scene"/>
+    <!-- Score : pastille 548x76 canvas -> 365x51 px maquette, coin haut-gauche (13.3,13.3) -->
+    <rect x="13.3" y="13.3" width="365.3" height="50.7" rx="8" fill="#000000" opacity="0.35"/>
+    <text x="20" y="35" font-size="18.7" fill="#ffffff">Score : 0</text>
+    <!-- Vies : idem, coin haut-droite -->
+    <rect x="901.7" y="13.3" width="365.3" height="50.7" rx="8" fill="#000000" opacity="0.35"/>
+    <text x="1260" y="35" font-size="18.7" fill="#ffffff" text-anchor="end">Vies : 3</text>
+  </g>
+
+  <!-- ================= PANNEAU 2 : APRÈS (proposé) ================= -->
+  <rect x="0" y="750" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="770" font-size="15" font-weight="bold" fill="#8ef0a0" text-anchor="middle">APRÈS — HUD proposé (issue #30 : α0.55 + liseré cyan, Inter Bold 34px, icônes ★/♥, offset (24,-24) canvas)</text>
+  <g transform="translate(0,780)">
+    <use href="#scene"/>
+    <!-- Score : pastille 568x80 canvas -> 379x53 px maquette, coin haut-gauche (16,16) -->
+    <rect x="16" y="16" width="378.7" height="53.3" rx="10" fill="#000000" opacity="0.55" stroke="#39d0ff" stroke-width="1.5" stroke-opacity="0.7"/>
+    <text x="32" y="51" font-size="22.7" font-weight="bold" fill="#ffd166">★</text>
+    <text x="58" y="51" font-size="22.7" font-weight="bold" fill="#ffffff">Score : 1 250</text>
+    <!-- Vies : idem, coin haut-droite -->
+    <rect x="885.3" y="16" width="378.7" height="53.3" rx="10" fill="#000000" opacity="0.55" stroke="#39d0ff" stroke-width="1.5" stroke-opacity="0.7"/>
+    <text x="1248" y="51" font-size="22.7" font-weight="bold" fill="#ff6b81" text-anchor="end">♥</text>
+    <text x="1222" y="51" font-size="22.7" font-weight="bold" fill="#ffffff" text-anchor="end">Vies : 3</text>
+    <!-- Cotes : hauteur pastille 0.89u, offset haut 0.27u -->
+    <g stroke="#9fd8ff" stroke-width="1.5" fill="#9fd8ff">
+      <line x1="16" y1="78" x2="394.7" y2="78"/>
+      <line x1="16" y1="74" x2="16" y2="82"/>
+      <line x1="394.7" y1="74" x2="394.7" y2="82"/>
+      <line x1="8" y1="16" x2="8" y2="69.3"/>
+      <line x1="4" y1="16" x2="12" y2="16"/>
+      <line x1="4" y1="69.3" x2="12" y2="69.3"/>
+    </g>
+    <text x="205" y="74" font-size="13" font-weight="bold" fill="#9fd8ff" text-anchor="middle">6.31 u</text>
+    <text x="30" y="46" font-size="12" font-weight="bold" fill="#9fd8ff">0.89 u</text>
+  </g>
+
+  <!-- ================= PANNEAU 3 : SPEC ================= -->
+  <rect x="0" y="1510" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="1530" font-size="15" font-weight="bold" fill="#eaf4ff" text-anchor="middle">Issue #30 — Spécifications HUD (1u = 60 px maquette ; canvas ref 1920×1080, facteur ×2/3 vers la maquette)</text>
+  <rect x="0" y="1540" width="1280" height="580" fill="#0e1530"/>
+
+  <g font-size="15">
+    <rect x="60" y="1560" width="1160" height="32" fill="#1b2a4a"/>
+    <text x="80" y="1582" font-weight="bold" fill="#9fd8ff">Élément</text>
+    <text x="360" y="1582" font-weight="bold" fill="#9fd8ff">Actuel</text>
+    <text x="660" y="1582" font-weight="bold" fill="#9fd8ff">Proposé</text>
+    <text x="1000" y="1582" font-weight="bold" fill="#9fd8ff">Pourquoi</text>
+
+    <text x="80" y="1618" fill="#ffffff">Police</text>
+    <text x="360" y="1618" fill="#ffb3b3">Inter-Regular 28 (0.31u)</text>
+    <text x="660" y="1618" fill="#8ef0a0" font-weight="bold">Inter Bold 34 (0.38u)</text>
+    <text x="1000" y="1618" fill="#c9d6f2">graisse + taille = lisibilité</text>
+
+    <text x="80" y="1652" fill="#ffffff">Style gras</text>
+    <text x="360" y="1652" fill="#ffb3b3">FontStyle.Normal</text>
+    <text x="660" y="1652" fill="#8ef0a0" font-weight="bold">FontStyle.Bold (synthétisé)</text>
+    <text x="1000" y="1652" fill="#c9d6f2">Inter-Bold.ttf absent du projet</text>
+
+    <text x="80" y="1686" fill="#ffffff">Fond pastille</text>
+    <text x="360" y="1686" fill="#ffb3b3">noir α0.35, 6.09×0.84u</text>
+    <text x="660" y="1686" fill="#8ef0a0" font-weight="bold">noir α0.55, 6.31×0.89u</text>
+    <text x="1000" y="1686" fill="#c9d6f2">contraste WCAG sur fond sombre</text>
+
+    <text x="80" y="1720" fill="#ffffff">Liseré pastille</text>
+    <text x="360" y="1720" fill="#ffb3b3">aucun</text>
+    <text x="660" y="1720" fill="#8ef0a0" font-weight="bold">#39d0ff 2px, α0.7, rx 14</text>
+    <text x="1000" y="1720" fill="#c9d6f2">rappel visuel des murs (cohérence)</text>
+
+    <text x="80" y="1754" fill="#ffffff">Offset coin écran</text>
+    <text x="360" y="1754" fill="#ffb3b3">(20,−20) canvas = 0.22u</text>
+    <text x="660" y="1754" fill="#8ef0a0" font-weight="bold">(24,−24) canvas = 0.27u</text>
+    <text x="1000" y="1754" fill="#c9d6f2">marge sous le mur haut</text>
+
+    <text x="80" y="1788" fill="#ffffff">Icône</text>
+    <text x="360" y="1788" fill="#ffb3b3">aucune</text>
+    <text x="660" y="1788" fill="#8ef0a0" font-weight="bold">★ #ffd166 / ♥ #ff6b81 (Text 30px)</text>
+    <text x="1000" y="1788" fill="#c9d6f2">Text legacy monochrome → icône = Text séparé</text>
+
+    <text x="80" y="1822" fill="#ffffff">sizeDelta texte</text>
+    <text x="360" y="1822" fill="#ffb3b3">500×60 canvas (5.56×0.67u)</text>
+    <text x="660" y="1822" fill="#8ef0a0" font-weight="bold">520×64 canvas (5.78×0.71u)</text>
+    <text x="1000" y="1822" fill="#c9d6f2">pastille = sizeDelta + (48,16)</text>
+
+    <text x="80" y="1856" fill="#ffffff">Ancres / pivot</text>
+    <text x="360" y="1856" fill="#ffb3b3">haut-gauche / haut-droite</text>
+    <text x="660" y="1856" fill="#8ef0a0" font-weight="bold">inchangé (0,1)/(1,1), pivot coin</text>
+    <text x="1000" y="1856" fill="#c9d6f2">pas de débordement hors écran</text>
+
+    <text x="80" y="1890" fill="#ffffff">MessageText</text>
+    <text x="360" y="1890" fill="#c9d6f2">48px, centré, sans fond</text>
+    <text x="660" y="1890" fill="#c9d6f2">HORS PÉRIMÈTRE issue #30</text>
+    <text x="1000" y="1890" fill="#c9d6f2">—</text>
+  </g>
+
+  <g font-size="14" fill="#7f93c4" text-anchor="middle">
+    <text x="640" y="1930">Contraste : blanc #ffffff sur noir α0.55 (≈ #6b7086 effectif sur fond #1b2a4a) → ratio ≈ 7.9:1 (AAA) vs ≈ 4.6:1 actuellement (AA limite).</text>
+    <text x="640" y="1956">Géométrie : pastille 6.31×0.89u en (0.27u, 0.27u) du coin haut ; briques commencent à y=4.8u → aucun chevauchement HUD/briques. Score à gauche, Vies à droite : pas de collision avec le message central.</text>
+    <text x="640" y="1982">Implémentation visée (après validation Dom) : CreateText(...) avec fontSize 34, FontStyle.Bold, Image.color α0.55 + Outline liseré, offset (24,−24), sizeDelta (520,64), + GameObject icône ★/♥ séparé.</text>
+    <text x="640" y="2008" font-size="13">Maquette issue-30-hud-lisibilite — aucun fichier .cs modifié — soumise à validation Dom avant tout code</text>
+  </g>
+
+  <script><![CDATA[
+    // Génération des 40 briques (8x5, taille issue #9 : 96x36 px) dans chaque panneau
+    const colors = ['#e84d4d', '#f29a38', '#f2d13d', '#59d668', '#6680f2'];
+    const NS = 'http://www.w3.org/2000/svg';
+    document.querySelectorAll('.briques').forEach(g => {
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 8; col++) {
+          const x = 245.5 + col * 99, y = 54 + row * 39;
+          const r = document.createElementNS(NS, 'rect');
+          r.setAttribute('x', x); r.setAttribute('y', y);
+          r.setAttribute('width', 96); r.setAttribute('height', 36);
+          r.setAttribute('rx', 6); r.setAttribute('fill', colors[row]);
+          g.appendChild(r);
+          const s = document.createElementNS(NS, 'rect');
+          s.setAttribute('x', x); s.setAttribute('y', y);
+          s.setAttribute('width', 96); s.setAttribute('height', 36);
+          s.setAttribute('rx', 6); s.setAttribute('fill', 'url(#brickShine)');
+          g.appendChild(s);
+        }
+      }
+    });
+  ]]></script>
+</svg>
