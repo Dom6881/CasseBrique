@@ -172,7 +172,7 @@ public static class Etape2SceneBuilder
         gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 28,
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(500f, 60f), new Vector2(1f, 1f), TextAnchor.UpperRight);
         gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
-            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter);
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter, withBackground: false);
         lm.messageText = gm.messageText;
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -210,10 +210,10 @@ public static class Etape2SceneBuilder
     }
 
     private static Text CreateText(Transform parent, Sprite pillSprite, Font font, string name, string content, int fontSize,
-        Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta, Vector2 pivot, TextAnchor alignment)
+        Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta, Vector2 pivot, TextAnchor alignment, bool withBackground = true)
     {
-        // Pastille sombre derrière le texte (lisibilité, maquette v2)
-        if (pillSprite != null)
+        // Pastille sombre derrière le texte (lisibilité, maquette v2) — désactivée pour le message central
+        if (pillSprite != null && withBackground)
         {
             var bg = new GameObject(name + "Bg", typeof(RectTransform), typeof(Image));
             bg.transform.SetParent(parent, false);
