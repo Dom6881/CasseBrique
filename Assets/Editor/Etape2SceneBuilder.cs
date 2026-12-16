@@ -167,15 +167,18 @@ public static class Etape2SceneBuilder
         // (LegacyRuntime.ttf) ne sont PAS incluses dans les builds player.
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Inter-Regular.ttf");
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        // HUD v2 — valeurs exactes maquette refonte-v2-visuel.svg panneau APRÈS (1280x720 -> canvas 1920x1080, x1.5)
+        // Pastille 196x30@720p = 294x45@1080p, pos x=84 y=26@720p = offset (126,-39)@1080p
         gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 27,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(300f, 48f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(183f, -61.5f), new Vector2(294f, 45f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
         gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 27,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(300f, 48f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
-        // Icônes ★ #ffd166 / ♥ #ff6b81 — Text séparés, centrées verticalement dans la pastille (maquette v2)
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-183f, -61.5f), new Vector2(294f, 45f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
+        // Icônes: ★ x=102@720p -> 153@1080p, ♥ x=1178@720p -> 1767@1080p (depuis bord droit: 153)
+        // Pastille score: x=84..280@720p = 126..420@1080p, centre y=41@720p = 61.5@1080p -> offset -61.5
         CreateText(canvasGo.transform, null, font, "ScoreIcon", "★", 22,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(42f, -46.5f), new Vector2(24f, 24f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.82f, 0.4f, 1f));
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(153f, -61.5f), new Vector2(24f, 24f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.82f, 0.4f, 1f));
         CreateText(canvasGo.transform, null, font, "LivesIcon", "♥", 22,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-42f, -46.5f), new Vector2(24f, 24f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.42f, 0.51f, 1f));
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-153f, -61.5f), new Vector2(24f, 24f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.42f, 0.51f, 1f));
         gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter, withBackground: false);
         lm.messageText = gm.messageText;
