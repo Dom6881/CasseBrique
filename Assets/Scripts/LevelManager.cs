@@ -26,7 +26,7 @@ public class LevelManager : MonoBehaviour
     [Header("État")]
     public int remainingBricks; // compteur explicite (Destroy est différé : FindObjectsByType serait faux)
 
-    private static readonly Vector2 BrickSize = new Vector2(2.2f, 0.8f);
+    private static readonly Vector2 BrickSize = new Vector2(1.6f, 0.6f);
     private const float BrickGap = 0.05f;
     private static readonly Color[] RowColors =
     {
@@ -64,7 +64,7 @@ public class LevelManager : MonoBehaviour
 
     public void ClearBricks()
     {
-        foreach (var b in FindObjectsByType<Brick>(FindObjectsSortMode.None))
+        foreach (var b in FindObjectsByType<Brick>())
             Destroy(b.gameObject);
     }
 
