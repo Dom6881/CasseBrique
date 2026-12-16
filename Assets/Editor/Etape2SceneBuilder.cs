@@ -170,15 +170,15 @@ public static class Etape2SceneBuilder
         // HUD v2 — valeurs exactes maquette refonte-v2-visuel.svg panneau APRÈS (1280x720 -> canvas 1920x1080, x1.5)
         // Pastille 196x30@720p = 294x45@1080p, pos x=84 y=26@720p = offset (126,-39)@1080p
         gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 27,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(183f, -61.5f), new Vector2(294f, 45f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(183f, -61.5f), new Vector2(294f, 45f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: true, fontStyle: FontStyle.Bold, textColor: ColorUtility.TryParseHtmlString("#E8EEFC", out var colText) ? colText : Color.white);
         gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 27,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-183f, -61.5f), new Vector2(294f, 45f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-183f, -61.5f), new Vector2(294f, 45f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: true, fontStyle: FontStyle.Bold, textColor: ColorUtility.TryParseHtmlString("#E8EEFC", out var colText2) ? colText2 : Color.white);
         // Icônes: ★ x=102@720p -> 153@1080p, ♥ x=1178@720p -> 1767@1080p (depuis bord droit: 153)
         // Pastille score: x=84..280@720p = 126..420@1080p, centre y=41@720p = 61.5@1080p -> offset -61.5
         CreateText(canvasGo.transform, null, font, "ScoreIcon", "★", 22,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(153f, -61.5f), new Vector2(24f, 24f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.82f, 0.4f, 1f));
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(153f, -61.5f), new Vector2(24f, 24f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: ColorUtility.TryParseHtmlString("#FFD166", out var colStar) ? colStar : Color.yellow);
         CreateText(canvasGo.transform, null, font, "LivesIcon", "♥", 22,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-153f, -61.5f), new Vector2(24f, 24f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.42f, 0.51f, 1f));
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-153f, -61.5f), new Vector2(24f, 24f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: ColorUtility.TryParseHtmlString("#FF6B81", out var colHeart) ? colHeart : Color.red);
         gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter, withBackground: false);
         lm.messageText = gm.messageText;
@@ -233,11 +233,11 @@ public static class Etape2SceneBuilder
             brt.sizeDelta = sizeDelta + new Vector2(-6f, -3f);
             var img = bg.GetComponent<Image>();
             img.sprite = pillSprite;
-            img.color = new Color(0.055f, 0.094f, 0.188f, 0.55f); // navy #0e1830 α0.55 (maquette v2)
+            img.color = new Color32(14, 24, 48, 140); // #0e1830 α0.55 exact (Color32 = sRGB direct)
             img.type = Image.Type.Sliced; // coins arrondis propres
             // Liseré blanc discret α0.08 (maquette v2) à la place du cyan vif
             var outline = bg.AddComponent<Outline>();
-            outline.effectColor = new Color(1f, 1f, 1f, 0.08f);
+            outline.effectColor = new Color32(255, 255, 255, 20); // blanc α0.08 exact
             outline.effectDistance = new Vector2(1.5f, 1.5f);
         }
 
