@@ -27,6 +27,8 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         with:
+          unityVersion: 6000.6.12f1
+          customImage: unityci/editor:windows-6000.6.12f1-mono-3
           targetPlatform: StandaloneWindows64
           buildName: CasseBrique
           buildsPath: BuildsWin
