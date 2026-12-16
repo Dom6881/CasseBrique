@@ -83,6 +83,7 @@ public static class Etape2SceneBuilder
 
         // Sprites de la refonte design (issue #2) : coins arrondis + halo radial
         var roundedSprite = EnsureImportedSprite("Assets/Sprites/RoundedWhite.png", 64);
+        var whiteSprite = EnsureImportedSprite("Assets/Sprites/White16.png", 16); // blanc pur pour les pastilles HUD
         var glowSprite = EnsureImportedSprite("Assets/Sprites/Glow.png", 128);
 
         // Fond sombre (maquette : #0b1026)
@@ -169,9 +170,9 @@ public static class Etape2SceneBuilder
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         // HUD v2 — valeurs exactes maquette refonte-v2-visuel.svg panneau APRÈS (1280x720 -> canvas 1920x1080, x1.5)
         // Pastille 196x30@720p = 294x45@1080p, pos x=84 y=26@720p = offset (126,-39)@1080p
-        gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 27,
+        gm.scoreText = CreateText(canvasGo.transform, whiteSprite, font, "ScoreText", "Score : 0", 27,
             new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(183f, -61.5f), new Vector2(294f, 45f), new Vector2(0f, 0.5f), TextAnchor.MiddleLeft, withBackground: true, fontStyle: FontStyle.Bold, textColor: ColorUtility.TryParseHtmlString("#E8EEFC", out var colText) ? colText : Color.white);
-        gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 27,
+        gm.livesText = CreateText(canvasGo.transform, whiteSprite, font, "LivesText", "Vies : 3", 27,
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-183f, -61.5f), new Vector2(294f, 45f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: true, fontStyle: FontStyle.Bold, textColor: ColorUtility.TryParseHtmlString("#E8EEFC", out var colText2) ? colText2 : Color.white);
         // Icônes: ★ x=102@720p -> 153@1080p, ♥ x=1178@720p -> 1767@1080p (depuis bord droit: 153)
         // Pastille score: x=84..280@720p = 126..420@1080p, centre y=41@720p = 61.5@1080p -> offset -61.5
