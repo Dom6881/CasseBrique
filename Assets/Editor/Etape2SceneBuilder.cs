@@ -171,11 +171,11 @@ public static class Etape2SceneBuilder
             new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(300f, 48f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: true, fontStyle: FontStyle.Bold);
         gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 22,
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(300f, 48f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: true, fontStyle: FontStyle.Bold);
-        // Icônes ★ (score) et ♥ (vies) — Text legacy monochrome, GameObject séparé
+        // Icônes ★ (score) et ♥ (vies) — dans la pastille, comme sur la maquette v2
         CreateText(canvasGo.transform, null, font, "ScoreIcon", "★", 22,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -46f), new Vector2(40f, 40f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.82f, 0.4f, 1f));
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(38f, -46f), new Vector2(30f, 30f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.82f, 0.4f, 1f));
         CreateText(canvasGo.transform, null, font, "LivesIcon", "♥", 22,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-540f, -46f), new Vector2(40f, 40f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.42f, 0.51f, 1f));
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-52f, -46f), new Vector2(30f, 30f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.42f, 0.51f, 1f));
         gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter, withBackground: false);
         lm.messageText = gm.messageText;
