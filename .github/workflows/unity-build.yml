@@ -17,6 +17,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # continue-on-error: le build Unity CI est temporairement désactivé (compte Unity bloqué, licence à reconfigurer — issue #35)
+    # Il sera réactivé une fois les secrets UNITY_* correctement configurés et le compte débloqué.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
