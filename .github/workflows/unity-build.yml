@@ -1,6 +1,10 @@
 # CI Unity : build le player Windows et suit les builds.
 # Secrets requis sur le repo (Settings → Secrets → Actions) :
-#   UNITY_EMAIL, UNITY_PASSWORD, UNITY_LICENSE (licence Unity Pro/Personal serial ou fichier .ulf encodé)
+#   UNITY_EMAIL    = email du compte Unity
+#   UNITY_PASSWORD = mot de passe du compte Unity
+#   UNITY_LICENSE  = CONTENU BRUT (XML) du fichier C:\ProgramData\Unity\Unity_lic.ulf
+#                    (PAS de base64 — copier-coller le XML brut, ~2541 caractères)
+# Alternative : UNITY_SERIAL = numéro de série complet (format XXXX-XXXX-XXXX-XXXX-XXXX-XXXX)
 # Voir https://github.com/game-ci/documentation/blob/master/README.md
 name: CI - Unity Build Windows
 
