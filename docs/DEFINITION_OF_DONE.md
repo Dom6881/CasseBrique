@@ -14,13 +14,35 @@ Une issue / feature n'est **terminée** que lorsque **tous** les critères ci-de
 - Livrable : un **rapport ✅ PASS / ❌ FAIL par critère d'acceptation (CA-1, CA-2, ...)** de l'issue — pas un verdict global.
 - **Tous les CA doivent être ✅.** Tout ❌ = bug = nouvelle issue GitHub (label `bug`) avec repro, attendu, actuel, sévérité.
 
-### 3. Build Windows régénéré et testé
-- `Builds/CasseBrique.exe` est régénéré via :
-  ```bash
-  Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod BuildPlayerScript.Build
-  ```
-- Le build est **testé à la main** (pas seulement dans l'éditeur) : lancement, jeu, HUD visible, sprites/polices embarqués, Échap pour quitter.
-- Pièges connus à vérifier systématiquement : sprite non embarqué, police absente du build, HUD invisible hors éditeur.
+### 3. Build Windows régénéré et testé — process build reproductible
+
+**Commande unique** (à lancer depuis la racine du projet, Unity fermé) :
+
+```bash
+# Build + tests en une seule commande (script tools/build-and-test.sh)
+./tools/build-and-test.sh
+```
+
+Ou manuellement étape par étape :
+
+```bash
+# 1. Régénérer la scène (si modifs visuelles)
+Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod Etape2SceneBuilder.Build
+
+# 2. Build Windows -> Builds/CasseBrique.exe
+Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod BuildPlayerScript.Build
+
+# 3. Tests QA headless -> rapport 13/13
+Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod DiagRunner.RunAll
+```
+
+**Le build livrable pour validation de PR** :
+- `Builds/CasseBrique.exe` (dossier `Builds/` complet) contient **toutes les modifications de la branche**
+- Le testeur (Dom) lance cet exe et valide visuellement que la feature est présente
+- L'exe est **testé à la main** : lancement, jeu, HUD visible, sprites/polices embarqués, Échap pour quitter
+- Pièges connus à vérifier systématiquement : sprite non embarqué, police absente du build, HUD invisible hors éditeur
+
+**Règle** : une PR ne merge pas sans exe testé contenant les modifs de la branche.
 
 ### 4. README / maquette à jour — process maquette-first renforcé
 
@@ -55,8 +77,7 @@ Une issue / feature n'est **terminée** que lorsque **tous** les critères ci-de
   - [ ] CA-2 : ...
   - [ ] CA-3 : ...
 - [ ] Aucun ❌ / aucune régression dans le rapport QA
-- [ ] Build Windows (`Builds/CasseBrique.exe`) régénéré via `BuildPlayerScript.Build`
-- [ ] Build testé à la main (HUD visible, sprites/polices embarqués, Échap OK)
+- [ ] Build Windows (`Builds/CasseBrique.exe`) régénéré via `./tools/build-and-test.sh` et **testé à la main** (HUD visible, sprites/polices embarqués, Échap OK) — l'exe contient toutes les modifs de la branche
 - [ ] README.md à jour
 - [ ] Maquette `docs/maquettes/` produite par le DA et **validée explicitement par Dom** (PR maquette + review ✅) — si UI/design
 - [ ] Issue #N fermée par le merge
