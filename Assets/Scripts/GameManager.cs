@@ -45,7 +45,7 @@ public class GameManager : MonoBehaviour
         score += points;
         UpdateHUD();
 
-        if (FindObjectsByType<Brick>(FindObjectsSortMode.None).Length == 0)
+        if (FindObjectsByType<Brick>().Length == 0)
         {
             SetMessage("GAGNÉ ! Appuie sur R pour rejouer");
             Sfx.Play(880f, 0.3f); // victoire : aigu
