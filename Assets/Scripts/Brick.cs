@@ -76,7 +76,7 @@ public class Brick : MonoBehaviour
 
         var shape = ps.shape;
         shape.shapeType = ParticleSystemShapeType.Box;
-        shape.scale = new Vector3(2f, 0.8f, 0.1f);
+        shape.scale = new Vector3(1.6f, 0.6f, 0.1f);
 
         // Texture douce (cercle dégradé) via FxAssets (assignée dans la scène, donc OK en build)
         var renderer = ps.GetComponent<ParticleSystemRenderer>();

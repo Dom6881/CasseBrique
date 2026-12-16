@@ -17,12 +17,12 @@ public static class Etape2SceneBuilder
     private const string ScenePath = "Assets/Scenes/SampleScene.unity";
 
     // Tailles
-    private static readonly Vector2 PaddleSize = new Vector2(2f, 0.5f);
-    private static readonly Vector2 BrickSize = new Vector2(2.2f, 0.8f);
+    private static readonly Vector2 PaddleSize = new Vector2(1.5f, 0.4f);
+    private static readonly Vector2 BrickSize = new Vector2(1.6f, 0.6f);
     private const float BrickGap = 0.05f; // petite marge comme sur la maquette (coins arrondis)
     private const int BrickCols = 8;
     private const int BrickRows = 5;
-    private const float BallDiameter = 0.4f;
+    private const float BallDiameter = 0.3f;
 
     [MenuItem("CasseBrique/Build Etape 2 (raquette + balle + briques)")]
     public static void BuildMenu() => Build();
