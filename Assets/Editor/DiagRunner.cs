@@ -116,6 +116,19 @@ public static class DiagRunner
 
     private static bool TestBricksCount()
     {
+        // Les briques sont générées par LevelManager au Start : on le déclenche manuellement
+        var lm = UnityEngine.Object.FindObjectsByType<LevelManager>();
+        if (lm.Length > 0)
+        {
+            // Générer le niveau si pas encore fait
+            var remaining = lm[0].remainingBricks;
+            if (remaining == 0 || UnityEngine.Object.FindObjectsByType<Brick>().Length == 0)
+            {
+                // Appeler la génération via réflexion ou méthode publique si disponible
+                var method = typeof(LevelManager).GetMethod("GenerateLevel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public);
+                method?.Invoke(lm[0], null);
+            }
+        }
         var bricks = UnityEngine.Object.FindObjectsByType<Brick>();
         return bricks.Length == 40;
     }
@@ -162,6 +175,11 @@ public static class DiagRunner
         var gm = GameObject.Find("GameManager")?.GetComponent<GameManager>();
         if (gm == null) return false;
         int before = gm.lives;
+        // LoseLife appelle ball.StickToPaddle() — il faut une balle
+        var ballGo = GameObject.Find("Balle");
+        if (ballGo != null && gm.ball == null)
+            gm.ball = ballGo.GetComponent<Ball>();
+        if (gm.ball == null) return false; // pas de balle = test non applicable
         gm.LoseLife();
         return gm.lives == before - 1 && gm.livesText != null && gm.livesText.text.Contains((before - 1).ToString());
     }
@@ -170,11 +188,19 @@ public static class DiagRunner
     {
         var gm = GameObject.Find("GameManager")?.GetComponent<GameManager>();
         if (gm == null) return false;
-        // Détruire toutes les briques
+        // S'assurer que LevelManager a généré les briques
+        var lm = UnityEngine.Object.FindObjectsByType<LevelManager>();
+        if (lm.Length > 0 && UnityEngine.Object.FindObjectsByType<Brick>().Length == 0)
+        {
+            var method = typeof(LevelManager).GetMethod("GenerateLevel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public);
+            method?.Invoke(lm[0], null);
+        }
+        // Détruire toutes les briques et remettre le compteur à 0
         foreach (var brick in UnityEngine.Object.FindObjectsByType<Brick>())
             UnityEngine.Object.DestroyImmediate(brick.gameObject);
-        gm.AddScore(0); // déclenche la vérification de victoire
-        return gm.messageText != null && gm.messageText.text.Contains("GAGNÉ");
+        if (lm.Length > 0) lm[0].remainingBricks = 0;
+        gm.AddScore(0); // déclenche la vérification de victoire/niveau suivant
+        return gm.messageText != null && (gm.messageText.text.Contains("GAGNÉ") || gm.messageText.text.Contains("Niveau"));
     }
 
     private static bool TestSpritesExist()
