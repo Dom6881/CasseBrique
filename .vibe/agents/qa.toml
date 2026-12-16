@@ -1,4 +1,4 @@
-agent_type = "agent"
+agent_type = "subagent"
 display_name = "🧪 Testeur QA"
 description = "Squad CasseBrique — tests headless (Unity batchmode playmode auto), rapport ✅/❌, bugs en issues GitHub (label bug). Ne corrige pas."
 safety = "safe"

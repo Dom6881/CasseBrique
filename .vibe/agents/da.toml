@@ -1,4 +1,4 @@
-agent_type = "agent"
+agent_type = "subagent"
 display_name = "🎨 Directeur artistique"
 description = "Squad CasseBrique — direction artistique : musiques, textures, cohérence visuelle, maquettes validées avant code. Ne code pas."
 safety = "safe"
