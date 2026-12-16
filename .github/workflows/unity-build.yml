@@ -1,8 +1,11 @@
-# CI Unity : build le player Windows et suit les builds.
-# Secrets requis sur le repo (Settings → Secrets → Actions) :
-#   UNITY_EMAIL, UNITY_PASSWORD, UNITY_LICENSE (licence Unity Pro/Personal serial ou fichier .ulf encodé)
-# Voir https://github.com/game-ci/documentation/blob/master/README.md
-name: CI - Unity Build Windows
+# CI — Ce workflow est volontairement reduced au check de cohérence (ci-validate.yml).
+# Le build Unity Windows (game-ci/unity-builder) est désactivé pour l'instant (issue #35) :
+# - la licence locale est un .ulf machine-bound, non transférable en CI
+# - le compte Unity ID est temporairement bloqué
+# Le build Windows se fait en local via :
+#   Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod BuildPlayerScript.Build
+# et sera réintégré en CI quand une licence CI dédiée sera configurée.
+name: CI - Unity Build Windows (désactivé)
 
 on:
   pull_request:
@@ -11,44 +14,8 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  build-disabled:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Build Windows (StandaloneWindows64)
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-        with:
-          targetPlatform: StandaloneWindows64
-          buildName: CasseBrique
-          buildsPath: BuildsWin
-
-      - name: Upload artifact du build (PR)
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: CasseBrique-Windows-PR-${{ github.event.pull_request.number }}
-          path: BuildsWin
-
-      - name: Upload artifact + release traçable (main)
-        if: github.event_name == 'push'
-        uses: actions/upload-artifact@v4
-        with:
-          name: CasseBrique-Windows-${{ github.sha }}
-          path: BuildsWin
-
-      - name: Commentaire de suivi du build sur la PR
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: `🔨 Build CI Windows OK pour \`${context.sha.slice(0,7)}\` — artifact \`CasseBrique-Windows-PR-${context.issue.number}\` téléchargeable dans l'onglet Actions.`
-            });
+      - name: Build Unity CI désactivé (issue #35)
+        run: echo "Build Unity CI temporairement désactivé — voir issue #35. Build local requis."
