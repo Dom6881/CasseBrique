@@ -1,10 +1,10 @@
-# CI — Ce workflow est volontairement reduced au check de cohérence (ci-validate.yml).
-# Le build Unity Windows (game-ci/unity-builder) est désactivé pour l'instant (issue #35) :
+# CI — Le build Unity Windows (game-ci/unity-builder) est désactivé pour l'instant (issue #35) :
 # - la licence locale est un .ulf machine-bound, non transférable en CI
 # - le compte Unity ID est temporairement bloqué
 # Le build Windows se fait en local via :
 #   Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod BuildPlayerScript.Build
 # et sera réintégré en CI quand une licence CI dédiée sera configurée.
+# Le check de cohérence (ci-validate.yml) reste actif et bloquant.
 name: CI - Unity Build Windows (désactivé)
 
 on:
