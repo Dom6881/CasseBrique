@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2120" viewBox="0 0 1280 2120" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <!-- ===== FOND v2 : dégradé vertical + vignette + trame ===== -->
+    <linearGradient id="bgV2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#182450"/>
+      <stop offset="0.55" stop-color="#111a3c"/>
+      <stop offset="1" stop-color="#0b1026"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.85">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"/>
+    </radialGradient>
+    <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#ffffff" opacity="0.045"/>
+      <circle cx="27" cy="27" r="0.8" fill="#ffffff" opacity="0.03"/>
+    </pattern>
+
+    <!-- ===== Balle v2 : halo réduit (issue #10) ===== -->
+    <radialGradient id="ballGlowV2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#cfe8ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#cfe8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ballCore" cx="0.35" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bcd6ff"/>
+    </radialGradient>
+
+    <!-- ===== Briques v2 : dégradés avec profondeur (haut clair -> bas foncé) ===== -->
+    <linearGradient id="brick0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ee7979"/><stop offset="0.5" stop-color="#e84d4d"/><stop offset="1" stop-color="#ae3a3a"/>
+    </linearGradient>
+    <linearGradient id="brick1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5b36a"/><stop offset="0.5" stop-color="#f29a38"/><stop offset="1" stop-color="#b6732a"/>
+    </linearGradient>
+    <linearGradient id="brick2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5dc6e"/><stop offset="0.5" stop-color="#f2d13d"/><stop offset="1" stop-color="#b89d2e"/>
+    </linearGradient>
+    <linearGradient id="brick3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6e08e"/><stop offset="0.5" stop-color="#59d668"/><stop offset="1" stop-color="#67a04e"/>
+    </linearGradient>
+    <linearGradient id="brick4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ca0f5"/><stop offset="0.5" stop-color="#6680f2"/><stop offset="1" stop-color="#4c60b8"/>
+    </linearGradient>
+
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22335c"/>
+      <stop offset="1" stop-color="#16223f"/>
+    </linearGradient>
+    <linearGradient id="paddle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa2ff"/>
+      <stop offset="1" stop-color="#2f6fe0"/>
+    </linearGradient>
+    <filter id="soft3" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="soft6" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- ================= PANNEAU 1 : AVANT (capture actuelle, problèmes constatés) ================= -->
+  <rect x="0" y="0" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="20" font-size="15" font-weight="bold" fill="#ffb3b3" text-anchor="middle">AVANT — capture actuelle : pastilles HUD énormes bleu/cyan vif (débordent sur les briques), liseré cyan prononcé, halo balle énorme (#10), briques plates, fond uni</text>
+  <g transform="translate(0,30)">
+    <!-- Fond uni sombre (problème 5) -->
+    <rect x="0" y="0" width="1280" height="720" fill="#0d1226"/>
+    <!-- Murs + liseré cyan trop prononcé (problème 2) -->
+    <rect x="0" y="0" width="1280" height="20" fill="url(#wall)"/>
+    <rect x="0" y="0" width="64" height="720" fill="url(#wall)"/>
+    <rect x="1216" y="0" width="64" height="720" fill="url(#wall)"/>
+    <rect x="64" y="0" width="5" height="720" fill="#39d0ff" opacity="0.9"/>
+    <rect x="1211" y="0" width="5" height="720" fill="#39d0ff" opacity="0.9"/>
+    <rect x="0" y="15" width="1280" height="5" fill="#39d0ff" opacity="0.9"/>
+    <rect x="64" y="700" width="1152" height="4" fill="#ff5d5d" opacity="0.5"/>
+    <!-- Briques plates, commencent haut (y=70) => sous les grosses pastilles -->
+    <g class="briques-flat"></g>
+    <!-- Halo énorme (problème 3 / issue #10) -->
+    <circle cx="640" cy="640" r="48" fill="#cfe8ff" opacity="0.85"/>
+    <circle cx="640" cy="640" r="11" fill="url(#ballCore)"/>
+    <!-- Raquette -->
+    <rect x="586" y="656" width="108" height="18" rx="9" fill="#000000" opacity="0.35" filter="url(#soft6)"/>
+    <rect x="586" y="652" width="108" height="18" rx="9" fill="url(#paddle)"/>
+    <!-- Pastilles HUD énormes, bleu/cyan vif, débordent sur les briques (problème 1) -->
+    <rect x="40" y="30" width="430" height="72" rx="10" fill="#1e90ff"/>
+    <rect x="40" y="30" width="430" height="72" rx="10" fill="none" stroke="#39d0ff" stroke-width="3"/>
+    <text x="62" y="78" font-size="32" font-weight="bold" fill="#ffffff">Score : 0</text>
+    <rect x="810" y="30" width="430" height="72" rx="10" fill="#1e90ff"/>
+    <rect x="810" y="30" width="430" height="72" rx="10" fill="none" stroke="#39d0ff" stroke-width="3"/>
+    <text x="1218" y="78" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="end">Vies : 3</text>
+  </g>
+
+  <!-- ================= PANNEAU 2 : APRÈS (refonte v2 proposée) ================= -->
+  <rect x="0" y="750" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="770" font-size="15" font-weight="bold" fill="#8ef0a0" text-anchor="middle">APRÈS — refonte v2 : HUD discret sans chevauchement, halo réduit (#10), briques avec ombre portée + dégradé, fond dégradé + vignette + trame</text>
+  <g transform="translate(0,780)">
+    <!-- Fond v2 : dégradé + trame + vignette (problème 5) -->
+    <rect x="0" y="0" width="1280" height="720" fill="url(#bgV2)"/>
+    <rect x="0" y="0" width="1280" height="720" fill="url(#dots)"/>
+    <rect x="0" y="0" width="1280" height="720" fill="url(#vignette)"/>
+    <!-- Murs + liseré cyan discret (problème 2) -->
+    <rect x="0" y="0" width="1280" height="20" fill="url(#wall)"/>
+    <rect x="0" y="0" width="64" height="720" fill="url(#wall)"/>
+    <rect x="1216" y="0" width="64" height="720" fill="url(#wall)"/>
+    <rect x="64" y="0" width="3" height="720" fill="#39d0ff" opacity="0.22"/>
+    <rect x="1213" y="0" width="3" height="720" fill="#39d0ff" opacity="0.22"/>
+    <rect x="0" y="17" width="1280" height="3" fill="#39d0ff" opacity="0.22"/>
+    <rect x="64" y="700" width="1152" height="4" fill="#ff5d5d" opacity="0.4"/>
+    <!-- Briques avec profondeur : ombre portée + dégradé + reflet haut ; y0=90 (problème 4) -->
+    <g class="briques-depth"></g>
+    <!-- Balle : halo réduit r=15 (problème 3 / issue #10) -->
+    <circle cx="640" cy="640" r="15" fill="url(#ballGlowV2)"/>
+    <circle cx="640" cy="640" r="10" fill="url(#ballCore)"/>
+    <!-- Raquette -->
+    <rect x="586" y="656" width="108" height="18" rx="9" fill="#000000" opacity="0.35" filter="url(#soft6)"/>
+    <rect x="586" y="652" width="108" height="18" rx="9" fill="url(#paddle)"/>
+    <rect x="586" y="652" width="108" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+    <!-- HUD v2 : pastilles petites, sobres, sans liseré cyan, y 26..56 => AUCUN chevauchement (briques à y=90) -->
+    <rect x="84" y="26" width="196" height="30" rx="15" fill="#0e1830" opacity="0.55"/>
+    <rect x="84" y="26" width="196" height="30" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="102" y="47" font-size="15" font-weight="bold" fill="#ffd166">★</text>
+    <text x="122" y="47" font-size="18" font-weight="bold" fill="#e8eefc">Score : 1 250</text>
+    <rect x="1000" y="26" width="196" height="30" rx="15" fill="#0e1830" opacity="0.55"/>
+    <rect x="1000" y="26" width="196" height="30" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="1178" y="47" font-size="15" font-weight="bold" fill="#ff6b81" text-anchor="end">♥</text>
+    <text x="1158" y="47" font-size="18" font-weight="bold" fill="#e8eefc" text-anchor="end">Vies : 3</text>
+    <!-- Message central -->
+    <text x="640" y="400" font-size="32" font-weight="bold" fill="#eaf4ff" text-anchor="middle" opacity="0.9">Appuie sur Espace pour lancer</text>
+  </g>
+
+  <!-- ================= PANNEAU 3 : SPEC ================= -->
+  <rect x="0" y="1510" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="1530" font-size="15" font-weight="bold" fill="#eaf4ff" text-anchor="middle">Refonte v2 — changements proposés et justifications artistiques (1u = 60 px maquette)</text>
+  <rect x="0" y="1540" width="1280" height="580" fill="#0e1530"/>
+
+  <g font-size="15">
+    <rect x="60" y="1560" width="1160" height="32" fill="#1b2a4a"/>
+    <text x="80" y="1582" font-weight="bold" fill="#9fd8ff">Élément</text>
+    <text x="250" y="1582" font-weight="bold" fill="#9fd8ff">Avant (capture)</text>
+    <text x="560" y="1582" font-weight="bold" fill="#9fd8ff">Après (v2)</text>
+    <text x="940" y="1582" font-weight="bold" fill="#9fd8ff">Justification</text>
+
+    <text x="80" y="1622" fill="#ffffff">Pastilles HUD</text>
+    <text x="250" y="1622" fill="#ffb3b3">430×72, #1e90ff α1, liseré cyan,</text>
+    <text x="250" y="1640" fill="#ffb3b3">débordent sur les briques</text>
+    <text x="560" y="1622" fill="#8ef0a0" font-weight="bold">196×30 rx15, #0e1830 α0.55,</text>
+    <text x="560" y="1640" fill="#8ef0a0" font-weight="bold">liseré blanc α0.08, y 26..56</text>
+    <text x="940" y="1622" fill="#c9d6f2">HUD = info, pas déco :</text>
+    <text x="940" y="1640" fill="#c9d6f2">s'efface derrière le gameplay</text>
+
+    <text x="80" y="1680" fill="#ffffff">Chevauchement</text>
+    <text x="250" y="1680" fill="#ffb3b3">pastilles sur briques rouges</text>
+    <text x="560" y="1680" fill="#8ef0a0" font-weight="bold">briques y0 = 90 > 56 (fin HUD)</text>
+    <text x="940" y="1680" fill="#c9d6f2">séparation nette HUD / zone de jeu</text>
+
+    <text x="80" y="1714" fill="#ffffff">Liseré murs</text>
+    <text x="250" y="1714" fill="#ffb3b3">cyan 5px α0.9</text>
+    <text x="560" y="1714" fill="#8ef0a0" font-weight="bold">cyan 3px α0.22</text>
+    <text x="940" y="1714" fill="#c9d6f2">cadre présent mais discret</text>
+
+    <text x="80" y="1748" fill="#ffffff">Halo balle</text>
+    <text x="250" y="1748" fill="#ffb3b3">r = 48, α0.85 (issue #10)</text>
+    <text x="560" y="1748" fill="#8ef0a0" font-weight="bold">r = 15, dégradé doux α0.55→0</text>
+    <text x="940" y="1748" fill="#c9d6f2">résout #10, balle toujours lisible</text>
+    <text x="940" y="1766" fill="#c9d6f2">(core blanc r = 10 conservé)</text>
+
+    <text x="80" y="1800" fill="#ffffff">Briques</text>
+    <text x="250" y="1800" fill="#ffb3b3">plates, couleur unie</text>
+    <text x="560" y="1800" fill="#8ef0a0" font-weight="bold">ombre portée (offset 3px, blur 3,</text>
+    <text x="560" y="1818" fill="#8ef0a0" font-weight="bold">α0.35) + dégradé clair→foncé + reflet</text>
+    <text x="940" y="1800" fill="#c9d6f2">volume + profondeur, lignes de</text>
+    <text x="940" y="1818" fill="#c9d6f2">briques bien délimitées</text>
+
+    <text x="80" y="1852" fill="#ffffff">Fond</text>
+    <text x="250" y="1852" fill="#ffb3b3">uni #0d1226</text>
+    <text x="560" y="1852" fill="#8ef0a0" font-weight="bold">dégradé #182450→#0b1026 + vignette</text>
+    <text x="560" y="1870" fill="#8ef0a0" font-weight="bold">radiale α0.32 + trame points α0.04</text>
+    <text x="940" y="1852" fill="#c9d6f2">profondeur de scène, focus central,</text>
+    <text x="940" y="1870" fill="#c9d6f2">sans bruit visuel</text>
+  </g>
+
+  <g font-size="14" fill="#7f93c4" text-anchor="middle">
+    <text x="640" y="1930">Géométrie HUD v2 : pastille 196×30 px (3.27×0.5u) en (1.4u, 0.43u) du coin haut ; briques à y = 90 px (1.5u) → marge de 34 px, aucun chevauchement.</text>
+    <text x="640" y="1956">Palette : HUD #0e1830 α0.55 sur fond dégradé sombre → contraste texte #e8eefc ≈ 10:1 (AAA). Icônes ★ #ffd166 / ♥ #ff6b81 conservées mais réduites (15px).</text>
+    <text x="640" y="1982">Issue #10 : halo passé de r=48 α0.85 à r=15 avec dégradé 3 stops — la balle (core r=10) reste le point focal sans aveugler.</text>
+    <text x="640" y="2008" font-size="13">Maquette refonte-v2-visuel — aucun fichier .cs modifié — soumise à validation Dom avant tout code</text>
+  </g>
+
+  <script><![CDATA[
+    const NS = 'http://www.w3.org/2000/svg';
+    const colors = ['#e84d4d', '#f29a38', '#f2d13d', '#59d668', '#6680f2'];
+
+    // Panneau 1 : briques plates, y0=70 (sous les grosses pastilles)
+    document.querySelectorAll('.briques-flat').forEach(g => {
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 8; col++) {
+          const x = 102 + col * 135, y = 70 + row * 38;
+          const r = document.createElementNS(NS, 'rect');
+          r.setAttribute('x', x); r.setAttribute('y', y);
+          r.setAttribute('width', 131); r.setAttribute('height', 34);
+          r.setAttribute('rx', 7); r.setAttribute('fill', colors[row]);
+          g.appendChild(r);
+        }
+      }
+    });
+
+    // Panneau 2 : briques avec profondeur, y0=90 (aucun chevauchement HUD)
+    document.querySelectorAll('.briques-depth').forEach(g => {
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 8; col++) {
+          const x = 102 + col * 135, y = 90 + row * 38;
+          // Ombre portée
+          const sh = document.createElementNS(NS, 'rect');
+          sh.setAttribute('x', x); sh.setAttribute('y', y + 3);
+          sh.setAttribute('width', 131); sh.setAttribute('height', 34);
+          sh.setAttribute('rx', 7); sh.setAttribute('fill', '#000000');
+          sh.setAttribute('opacity', 0.35); sh.setAttribute('filter', 'url(#soft3)');
+          g.appendChild(sh);
+          // Corps avec dégradé
+          const r = document.createElementNS(NS, 'rect');
+          r.setAttribute('x', x); r.setAttribute('y', y);
+          r.setAttribute('width', 131); r.setAttribute('height', 34);
+          r.setAttribute('rx', 7); r.setAttribute('fill', 'url(#brick' + row + ')');
+          g.appendChild(r);
+          // Reflet haut
+          const hl = document.createElementNS(NS, 'rect');
+          hl.setAttribute('x', x + 3); hl.setAttribute('y', y + 2);
+          hl.setAttribute('width', 125); hl.setAttribute('height', 6);
+          hl.setAttribute('rx', 3); hl.setAttribute('fill', '#ffffff');
+          hl.setAttribute('opacity', 0.28);
+          g.appendChild(hl);
+        }
+      }
+    });
+  ]]></script>
+</svg>
