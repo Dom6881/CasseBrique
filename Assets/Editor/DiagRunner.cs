@@ -174,13 +174,21 @@ public static class DiagRunner
     {
         var gm = GameObject.Find("GameManager")?.GetComponent<GameManager>();
         if (gm == null) return false;
+        // LoseLife appelle ball.StickToPaddle() — il faut une balle avec un Ball
+        if (gm.ball == null)
+        {
+            var ballGo = GameObject.Find("Balle");
+            if (ballGo != null) gm.ball = ballGo.GetComponent<Ball>();
+        }
+        if (gm.ball == null)
+        {
+            // Créer une balle factice pour le test
+            var fakeBall = new GameObject("FakeBall");
+            fakeBall.AddComponent<Rigidbody2D>();
+            gm.ball = fakeBall.AddComponent<Ball>();
+        }
         int before = gm.lives;
-        // LoseLife appelle ball.StickToPaddle() — il faut une balle
-        var ballGo = GameObject.Find("Balle");
-        if (ballGo != null && gm.ball == null)
-            gm.ball = ballGo.GetComponent<Ball>();
-        if (gm.ball == null) return false; // pas de balle = test non applicable
-        gm.LoseLife();
+        try { gm.LoseLife(); } catch { return false; }
         return gm.lives == before - 1 && gm.livesText != null && gm.livesText.text.Contains((before - 1).ToString());
     }
 
