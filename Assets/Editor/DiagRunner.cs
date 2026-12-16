@@ -125,7 +125,7 @@ public static class DiagRunner
             if (remaining == 0 || UnityEngine.Object.FindObjectsByType<Brick>().Length == 0)
             {
                 // Appeler la génération via réflexion ou méthode publique si disponible
-                var method = typeof(LevelManager).GetMethod("GenerateLevel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public);
+                var method = typeof(LevelManager).GetMethod("SpawnLevel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public);
                 method?.Invoke(lm[0], null);
             }
         }
@@ -192,7 +192,7 @@ public static class DiagRunner
         var lm = UnityEngine.Object.FindObjectsByType<LevelManager>();
         if (lm.Length > 0 && UnityEngine.Object.FindObjectsByType<Brick>().Length == 0)
         {
-            var method = typeof(LevelManager).GetMethod("GenerateLevel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public);
+            var method = typeof(LevelManager).GetMethod("SpawnLevel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public);
             method?.Invoke(lm[0], null);
         }
         // Détruire toutes les briques et remettre le compteur à 0

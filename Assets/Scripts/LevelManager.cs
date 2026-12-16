@@ -64,7 +64,7 @@ public class LevelManager : MonoBehaviour
 
     public void ClearBricks()
     {
-        foreach (var b in FindObjectsByType<Brick>(FindObjectsSortMode.None))
+        foreach (var b in FindObjectsByType<Brick>())
             Destroy(b.gameObject);
     }
 
