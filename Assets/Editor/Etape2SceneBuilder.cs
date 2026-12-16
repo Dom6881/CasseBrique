@@ -17,9 +17,9 @@ public static class Etape2SceneBuilder
     private const string ScenePath = "Assets/Scenes/SampleScene.unity";
 
     // Tailles
-    private static readonly Vector2 PaddleSize = new Vector2(1.5f, 0.4f);
-    private static readonly Vector2 BrickSize = new Vector2(1.6f, 0.6f);
-    private const float BrickGap = 0.05f; // petite marge comme sur la maquette (coins arrondis)
+    private static readonly Vector2 PaddleSize = new Vector2(1.8f, 0.3f);
+    private static readonly Vector2 BrickSize = new Vector2(2.18f, 0.57f);
+    private const float BrickGap = 0.067f; // petite marge comme sur la maquette (coins arrondis)
     private const int BrickCols = 8;
     private const int BrickRows = 5;
     private const float BallDiameter = 0.3f;
@@ -87,7 +87,7 @@ public static class Etape2SceneBuilder
 
         // Fond sombre (maquette : #0b1026)
         var cam = Camera.main;
-        if (cam != null) cam.backgroundColor = new Color(0.043f, 0.094f, 0.19f); // fond v2 : #0b1830
+        if (cam != null) cam.backgroundColor = new Color(0.043f, 0.063f, 0.149f); // fond v2 : #0b1830
 
         // Murs et deathzone : rebondissent / déclenchent
         foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
@@ -106,7 +106,7 @@ public static class Etape2SceneBuilder
             if (dzCol != null) dzCol.isTrigger = true;
             if (deathZone.GetComponent<DeathZone>() == null) deathZone.AddComponent<DeathZone>();
             var dzSr = deathZone.GetComponent<SpriteRenderer>();
-            if (dzSr != null) dzSr.color = new Color(1f, 0.36f, 0.36f, 0.25f); // ligne rouge discrète
+            if (dzSr != null) dzSr.color = new Color(1f, 0.36f, 0.36f, 0.4f); // ligne rouge discrète
         }
 
         // --- Raquette ---
@@ -138,10 +138,10 @@ public static class Etape2SceneBuilder
         var halo = new GameObject("Halo");
         halo.transform.SetParent(ball.transform, false);
         halo.transform.localPosition = Vector3.zero;
-        halo.transform.localScale = new Vector3(0.35f, 0.35f, 1f); // halo réduit (maquette v2, résout #10)
+        halo.transform.localScale = new Vector3(0.5f, 0.5f, 1f); // halo réduit (maquette v2, résout #10)
         var haloSr = halo.AddComponent<SpriteRenderer>();
         haloSr.sprite = glowSprite;
-        haloSr.color = new Color(0.81f, 0.91f, 1f, 0.6f);
+        haloSr.color = new Color(0.81f, 0.91f, 1f, 0.55f);
         haloSr.sortingOrder = -1;
 
         // --- Briques : générées au runtime par LevelManager (niveaux, issue #4) ---
@@ -167,10 +167,10 @@ public static class Etape2SceneBuilder
         // (LegacyRuntime.ttf) ne sont PAS incluses dans les builds player.
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Inter-Regular.ttf");
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 22,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(300f, 48f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: true, fontStyle: FontStyle.Bold);
-        gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 22,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(300f, 48f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: true, fontStyle: FontStyle.Bold);
+        gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 27,
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(300f, 48f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
+        gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 27,
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(300f, 48f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: true, fontStyle: FontStyle.Bold, textColor: new Color(0.91f, 0.933f, 0.988f, 1f));
         // Icônes ★ (score) et ♥ (vies) — dans la pastille, comme sur la maquette v2
         CreateText(canvasGo.transform, null, font, "ScoreIcon", "★", 22,
             new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(38f, -46f), new Vector2(30f, 30f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.82f, 0.4f, 1f));
@@ -227,7 +227,7 @@ public static class Etape2SceneBuilder
             brt.anchorMax = anchorMax;
             brt.anchoredPosition = anchoredPos;
             brt.pivot = pivot;
-            brt.sizeDelta = sizeDelta + new Vector2(48f, 16f);
+            brt.sizeDelta = sizeDelta + new Vector2(-6f, -3f);
             var img = bg.GetComponent<Image>();
             img.sprite = pillSprite;
             img.color = new Color(0.055f, 0.094f, 0.188f, 0.55f); // navy #0e1830 α0.55 (maquette v2)
@@ -235,7 +235,7 @@ public static class Etape2SceneBuilder
             // Liseré blanc discret α0.08 (maquette v2) à la place du cyan vif
             var outline = bg.AddComponent<Outline>();
             outline.effectColor = new Color(1f, 1f, 1f, 0.08f);
-            outline.effectDistance = new Vector2(3f, 3f);
+            outline.effectDistance = new Vector2(1.5f, 1.5f);
         }
 
         var go = new GameObject(name, typeof(RectTransform), typeof(Text));

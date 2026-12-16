@@ -26,13 +26,13 @@ public class LevelManager : MonoBehaviour
     [Header("État")]
     public int remainingBricks; // compteur explicite (Destroy est différé : FindObjectsByType serait faux)
 
-    private static readonly Vector2 BrickSize = new Vector2(1.6f, 0.6f);
-    private const float BrickGap = 0.05f;
+    private static readonly Vector2 BrickSize = new Vector2(2.18f, 0.57f);
+    private const float BrickGap = 0.067f;
     private static readonly Color[] RowColors =
     {
-        new Color(0.95f, 0.3f, 0.3f),   // rouge
+        new Color(0.91f, 0.30f, 0.30f),   // rouge
         new Color(0.95f, 0.6f, 0.2f),   // orange
-        new Color(0.95f, 0.9f, 0.25f),  // jaune
+        new Color(0.95f, 0.82f, 0.24f),  // jaune
         new Color(0.35f, 0.85f, 0.4f),  // vert
         new Color(0.4f, 0.5f, 0.95f),   // bleu
         new Color(0.75f, 0.45f, 0.95f), // violet
@@ -81,7 +81,7 @@ public class LevelManager : MonoBehaviour
         float stepX = BrickSize.x + BrickGap;
         float stepY = BrickSize.y + BrickGap;
         float startX = -(cols - 1) * stepX * 0.5f;
-        float startY = 4.8f;
+        float startY = 4.5f;
 
         for (int row = 0; row < rows; row++)
         {
