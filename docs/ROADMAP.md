@@ -16,7 +16,7 @@ spéciales) pour éviter la monotonie des niveaux.
 
 - Raquette + balle physique (angle de rebond selon le point d'impact), 40 briques (8×5) à **2 coups**, 5 couleurs
 - Score, 3 vies, HUD, victoire/défaite, sons synthétisés (`Sfx.cs`), particules à la destruction
-- 1 issue ouverte : #4 « feat: Plusieurs niveaux / difficulté progressive »
+- **14 issues ouvertes** : #4 (niveaux multiples, PR #8 ouverte), #9–#15 (backlog MoSCoW ci-dessous), #17–#19 (assainissement build/tests), #22 (build depuis main)
 
 ---
 
