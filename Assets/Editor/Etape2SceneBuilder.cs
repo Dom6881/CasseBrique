@@ -233,9 +233,9 @@ public static class Etape2SceneBuilder
             brt.pivot = pivot;
             brt.sizeDelta = sizeDelta + new Vector2(-6f, -3f);
             var img = bg.GetComponent<Image>();
-            img.sprite = pillSprite;
-            img.color = new Color32(14, 24, 48, 140); // #0e1830 α0.55 exact (Color32 = sRGB direct)
-            img.type = Image.Type.Sliced; // coins arrondis propres
+            img.sprite = null; // pas de sprite = couleur unie exacte, pas de déformation
+            img.color = new Color32(14, 24, 48, 255); // #0e1830 OPAQUE (pas d'alpha = pas de blend linear foireux)
+            img.type = Image.Type.Simple;
             // Liseré blanc discret α0.08 (maquette v2) à la place du cyan vif
             var outline = bg.AddComponent<Outline>();
             outline.effectColor = new Color32(255, 255, 255, 20); // blanc α0.08 exact
