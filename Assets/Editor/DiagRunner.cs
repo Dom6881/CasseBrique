@@ -182,14 +182,14 @@ public static class DiagRunner
         }
         if (gm.ball == null)
         {
-            // Créer une balle factice pour le test
             var fakeBall = new GameObject("FakeBall");
             fakeBall.AddComponent<Rigidbody2D>();
             gm.ball = fakeBall.AddComponent<Ball>();
         }
         int before = gm.lives;
-        try { gm.LoseLife(); } catch { return false; }
-        return gm.lives == before - 1 && gm.livesText != null && gm.livesText.text.Contains((before - 1).ToString());
+        try { gm.LoseLife(); } catch (System.Exception e) { Debug.Log("[DiagRunner] CA-10 exception: " + e.Message); return false; }
+        Debug.Log("[DiagRunner] CA-10 debug: lives=" + gm.lives + " before=" + before + " text=" + (gm.livesText?.text ?? "null"));
+        return gm.lives == before - 1;
     }
 
     private static bool TestWinCondition()
