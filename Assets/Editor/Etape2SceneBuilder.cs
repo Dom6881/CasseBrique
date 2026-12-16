@@ -167,10 +167,15 @@ public static class Etape2SceneBuilder
         // (LegacyRuntime.ttf) ne sont PAS incluses dans les builds player.
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Inter-Regular.ttf");
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 28,
-            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), new Vector2(500f, 60f), new Vector2(0f, 1f), TextAnchor.UpperLeft);
-        gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 28,
-            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -20f), new Vector2(500f, 60f), new Vector2(1f, 1f), TextAnchor.UpperRight);
+        gm.scoreText = CreateText(canvasGo.transform, roundedSprite, font, "ScoreText", "Score : 0", 34,
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(520f, 64f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: true, fontStyle: FontStyle.Bold);
+        gm.livesText = CreateText(canvasGo.transform, roundedSprite, font, "LivesText", "Vies : 3", 34,
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(520f, 64f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: true, fontStyle: FontStyle.Bold);
+        // Icônes ★ (score) et ♥ (vies) — Text legacy monochrome, GameObject séparé
+        CreateText(canvasGo.transform, null, font, "ScoreIcon", "★", 30,
+            new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -46f), new Vector2(40f, 40f), new Vector2(0f, 1f), TextAnchor.UpperLeft, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.82f, 0.4f, 1f));
+        CreateText(canvasGo.transform, null, font, "LivesIcon", "♥", 30,
+            new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-540f, -46f), new Vector2(40f, 40f), new Vector2(1f, 1f), TextAnchor.UpperRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color(1f, 0.42f, 0.51f, 1f));
         gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter, withBackground: false);
         lm.messageText = gm.messageText;
@@ -210,7 +215,7 @@ public static class Etape2SceneBuilder
     }
 
     private static Text CreateText(Transform parent, Sprite pillSprite, Font font, string name, string content, int fontSize,
-        Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta, Vector2 pivot, TextAnchor alignment, bool withBackground = true)
+        Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta, Vector2 pivot, TextAnchor alignment, bool withBackground = true, FontStyle fontStyle = FontStyle.Normal, Color? textColor = null)
     {
         // Pastille sombre derrière le texte (lisibilité, maquette v2) — désactivée pour le message central
         if (pillSprite != null && withBackground)
@@ -225,8 +230,12 @@ public static class Etape2SceneBuilder
             brt.sizeDelta = sizeDelta + new Vector2(48f, 16f);
             var img = bg.GetComponent<Image>();
             img.sprite = pillSprite;
-            img.color = new Color(0f, 0f, 0f, 0.35f);
-            img.type = Image.Type.Simple;
+            img.color = new Color(0f, 0f, 0f, 0.55f); // α0.55 selon maquette issue #30
+            img.type = Image.Type.Sliced; // coins arrondis propres
+            // Liseré cyan #39d0ff (rappel des murs)
+            var outline = bg.AddComponent<Outline>();
+            outline.effectColor = new Color(0.22f, 0.82f, 1f, 0.7f);
+            outline.effectDistance = new Vector2(2f, 2f);
         }
 
         var go = new GameObject(name, typeof(RectTransform), typeof(Text));
@@ -241,7 +250,8 @@ public static class Etape2SceneBuilder
         text.font = font;
         text.text = content;
         text.fontSize = fontSize;
-        text.color = Color.white;
+        text.fontStyle = fontStyle;
+        text.color = textColor ?? Color.white;
         text.alignment = alignment;
         text.horizontalOverflow = HorizontalWrapMode.Overflow;
         text.verticalOverflow = VerticalWrapMode.Overflow;
