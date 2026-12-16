@@ -27,3 +27,7 @@ Rétro de la session de développement du **vendredi 12 décembre 2026** sur le 
 3. **Créer l'issue avant de coder**, même pour un petit fix : un bug découvert en QA doit d'abord exister comme issue (label `bug`) avant d'être corrigé.
 4. **Formaliser la revue design** : checklist de validation de maquette (géométrie, lisibilité HUD, hiérarchie visuelle) avant tout commit `feat(design)`.
 5. **Prochaine feature** : prioriser avec le PO (`po-design`, MoSCoW) parmi les issues ouvertes — ex. niveaux multiples, power-ups, écran titre.
+
+## 💬 Feedback produit Vibe (à remonter à Mistral)
+
+- Vibe Desktop (cette version) n'a **pas de sélecteur d'agent dans la session** (ni `/agent`, ni menu composer) : changer l'agent principal impose d'éditer `config.toml` (`default_agent`) et d'ouvrir une **nouvelle session**. Les agents projet (`.vibe/agents/*.toml`) ne sont chargés que pour les sessions du dossier projet, et épinglés au démarrage de la session. Solution retenue côté squad : `agent_type = "subagent"`, spawnables par nom (`config_name`) dans le flux courant. Point de friction notable comparé à Claude Code / Gemini CLI.
