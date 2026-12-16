@@ -1,4 +1,4 @@
-agent_type = "agent"
+agent_type = "subagent"
 display_name = "🎯 PO / Design"
 description = "Squad CasseBrique — revue UX/design, priorisation (MoSCoW), issues GitHub (label enhancement/design). Ne code pas."
 safety = "safe"

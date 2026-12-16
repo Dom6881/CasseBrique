@@ -1,4 +1,4 @@
-agent_type = "agent"
+agent_type = "subagent"
 display_name = "🗺️ Dev"
 description = "Squad CasseBrique — code une feature de bout en bout (Unity 2D), build batchmode, tests, commit + branche + PR avec Closes #N."
 safety = "safe"

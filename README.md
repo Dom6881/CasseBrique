@@ -44,6 +44,9 @@ Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod Etape2Scene
 
 # Build Windows -> Builds/CasseBrique.exe
 Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod BuildPlayerScript.Build
+
+# Tests QA headless (rapport ✅/❌ par scénario)
+Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod DiagRunner.RunAll
 ```
 
 ⚠️ Ne pas lancer ces commandes si l'éditeur Unity est ouvert sur le projet (lock) : travailler dans une copie du projet.
