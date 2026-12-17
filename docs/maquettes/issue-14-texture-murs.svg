@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="2560" viewBox="0 0 1280 2560" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <!-- Fond document -->
+    <linearGradient id="bgDoc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111a3c"/>
+      <stop offset="1" stop-color="#0b1026"/>
+    </linearGradient>
+
+    <!-- ============ TILE STYLE A : briques / tech ============ -->
+    <pattern id="texA" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#22335c"/>
+      <!-- lignes horizontales fines tous les 16px -->
+      <rect x="0" y="0"  width="64" height="2" fill="#141f3a"/>
+      <rect x="0" y="16" width="64" height="2" fill="#141f3a"/>
+      <rect x="0" y="32" width="64" height="2" fill="#141f3a"/>
+      <rect x="0" y="48" width="64" height="2" fill="#141f3a"/>
+      <!-- reflet au-dessus de chaque joint -->
+      <rect x="0" y="2"  width="64" height="1" fill="#3a5185" opacity="0.55"/>
+      <rect x="0" y="18" width="64" height="1" fill="#3a5185" opacity="0.55"/>
+      <rect x="0" y="34" width="64" height="1" fill="#3a5185" opacity="0.55"/>
+      <rect x="0" y="50" width="64" height="1" fill="#3a5185" opacity="0.55"/>
+      <!-- joints verticaux décalés 1 rangée sur 2 (pose brique) -->
+      <rect x="32" y="2"  width="2" height="14" fill="#141f3a"/>
+      <rect x="0"  y="18" width="2" height="14" fill="#141f3a"/>
+      <rect x="32" y="34" width="2" height="14" fill="#141f3a"/>
+      <rect x="0"  y="50" width="2" height="14" fill="#141f3a"/>
+    </pattern>
+
+    <!-- ============ TILE STYLE B : métal brossé ============ -->
+    <linearGradient id="brushGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#263a68"/>
+      <stop offset="1" stop-color="#1a2949"/>
+    </linearGradient>
+    <pattern id="texB" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#22335c"/>
+      <rect width="64" height="64" fill="url(#brushGrad)"/>
+      <!-- stries verticales brossées (espacement irrégulier volontaire) -->
+      <rect x="3"  y="0" width="1" height="64" fill="#ffffff" opacity="0.03"/>
+      <rect x="7"  y="0" width="1" height="64" fill="#000000" opacity="0.06"/>
+      <rect x="12" y="0" width="1" height="64" fill="#ffffff" opacity="0.02"/>
+      <rect x="19" y="0" width="1" height="64" fill="#000000" opacity="0.05"/>
+      <rect x="24" y="0" width="1" height="64" fill="#ffffff" opacity="0.03"/>
+      <rect x="31" y="0" width="1" height="64" fill="#000000" opacity="0.06"/>
+      <rect x="35" y="0" width="1" height="64" fill="#ffffff" opacity="0.02"/>
+      <rect x="42" y="0" width="1" height="64" fill="#000000" opacity="0.05"/>
+      <rect x="47" y="0" width="1" height="64" fill="#ffffff" opacity="0.03"/>
+      <rect x="54" y="0" width="1" height="64" fill="#000000" opacity="0.06"/>
+      <rect x="59" y="0" width="1" height="64" fill="#ffffff" opacity="0.02"/>
+    </pattern>
+
+    <!-- ============ TILE STYLE C : panneau + rivets ============ -->
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#263a68"/>
+      <stop offset="1" stop-color="#1c2a4e"/>
+    </linearGradient>
+    <radialGradient id="rivet" cx="0.35" cy="0.35" r="0.9">
+      <stop offset="0" stop-color="#4a639a"/>
+      <stop offset="1" stop-color="#141f3a"/>
+    </radialGradient>
+    <pattern id="texC" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#22335c"/>
+      <rect width="64" height="64" fill="url(#panelGrad)"/>
+      <!-- cadre du panneau -->
+      <rect x="1" y="1" width="62" height="62" fill="none" stroke="#141f3a" stroke-width="2"/>
+      <rect x="1" y="1" width="62" height="2" fill="#3a5185" opacity="0.5"/>
+      <!-- rivets aux 4 coins -->
+      <circle cx="8"  cy="8"  r="3.2" fill="url(#rivet)"/>
+      <circle cx="56" cy="8"  r="3.2" fill="url(#rivet)"/>
+      <circle cx="8"  cy="56" r="3.2" fill="url(#rivet)"/>
+      <circle cx="56" cy="56" r="3.2" fill="url(#rivet)"/>
+      <circle cx="7"  cy="7"  r="1" fill="#ffffff" opacity="0.35"/>
+      <circle cx="55" cy="7"  r="1" fill="#ffffff" opacity="0.35"/>
+      <circle cx="7"  cy="55" r="1" fill="#ffffff" opacity="0.35"/>
+      <circle cx="55" cy="55" r="1" fill="#ffffff" opacity="0.35"/>
+    </pattern>
+
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="2560" fill="url(#bgDoc)"/>
+
+  <!-- ================= PANNEAU STYLE A ================= -->
+  <rect x="0" y="0" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="20" font-size="15" font-weight="bold" fill="#9fd8ff" text-anchor="middle">STYLE A — Briques / tech (lignes horizontales fines) — base #22335c — tile 64×64 px</text>
+
+  <!-- tile échelle 1:1 -->
+  <rect x="60" y="60" width="64" height="64" fill="url(#texA)" stroke="#39d0ff" stroke-opacity="0.4"/>
+  <text x="92" y="145" font-size="12" fill="#7f93c4" text-anchor="middle">tile 1:1 (64×64)</text>
+  <!-- tile zoom x3 -->
+  <rect x="180" y="45" width="192" height="192" fill="url(#texA)" stroke="#39d0ff" stroke-opacity="0.4"/>
+  <text x="276" y="255" font-size="12" fill="#7f93c4" text-anchor="middle">zoom ×3</text>
+
+  <g font-size="13.5" fill="#c9d6f2">
+    <text x="440" y="70"  font-weight="bold" fill="#e8eefc">Spécification de la tile (64×64 px)</text>
+    <text x="440" y="95">• Base : #22335c (identique couleur unie actuelle)</text>
+    <text x="440" y="117">• Lignes horizontales : #141f3a, h = 2 px, tous les 16 px</text>
+    <text x="440" y="139">• Reflet : #3a5185 α0.55, h = 1 px au-dessus de chaque joint</text>
+    <text x="440" y="161">• Joints verticaux décalés 1 rangée / 2 (pose brique), x = 0 / 32</text>
+    <text x="440" y="183">• Tiling horizontal + vertical, bords de tile continus (pas de couture)</text>
+    <text x="440" y="205">• Rendu : maçonnerie tech sombre — écho direct aux briques du jeu</text>
+  </g>
+
+  <g transform="translate(60,300)">
+    <rect x="0" y="0" width="1160" height="290" fill="#0d1226"/>
+    <rect x="0" y="0" width="40" height="290" fill="url(#texA)"/>
+    <rect x="1120" y="0" width="40" height="290" fill="url(#texA)"/>
+    <rect x="0" y="0" width="1160" height="20" fill="url(#texA)"/>
+    <rect x="40" y="0" width="3" height="290" fill="#39d0ff" opacity="0.22"/>
+    <rect x="1117" y="0" width="3" height="290" fill="#39d0ff" opacity="0.22"/>
+    <rect x="0" y="17" width="1160" height="3" fill="#39d0ff" opacity="0.22"/>
+    <g class="bA"></g>
+    <circle cx="580" cy="225" r="16" fill="#cfe8ff" opacity="0.18"/>
+    <circle cx="580" cy="225" r="9" fill="#ffffff"/>
+    <text x="580" y="40" font-size="13" fill="#7f93c4" text-anchor="middle">extrait 1160×290 — murs G/D + plafond texturés, liseré cyan α0.22 (v2)</text>
+  </g>
+
+  <!-- ================= PANNEAU STYLE B ================= -->
+  <rect x="0" y="620" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="640" font-size="15" font-weight="bold" fill="#9fd8ff" text-anchor="middle">STYLE B — Métal brossé (dégradé + lignes verticales subtiles) — base #22335c — tile 64×64 px</text>
+
+  <rect x="60" y="660" width="64" height="64" fill="url(#texB)" stroke="#39d0ff" stroke-opacity="0.4"/>
+  <text x="92" y="745" font-size="12" fill="#7f93c4" text-anchor="middle">tile 1:1 (64×64)</text>
+  <rect x="180" y="645" width="192" height="192" fill="url(#texB)" stroke="#39d0ff" stroke-opacity="0.4"/>
+  <text x="276" y="855" font-size="12" fill="#7f93c4" text-anchor="middle">zoom ×3</text>
+
+  <g font-size="13.5" fill="#c9d6f2">
+    <text x="440" y="670" font-weight="bold" fill="#e8eefc">Spécification de la tile (64×64 px)</text>
+    <text x="440" y="695">• Base : dégradé vertical #263a68 → #1a2949 (≈ #22335c → #16223f, plus doux)</text>
+    <text x="440" y="717">• Stries verticales brossées : blanc α0.02–0.03 / noir α0.05–0.06, tous les ~5 px</text>
+    <text x="440" y="739">• Espacement irrégulier volontaire (effet brossé, pas de moiré régulier)</text>
+    <text x="440" y="761">• Tiling horizontal + vertical, stries continues d'une tile à l'autre</text>
+    <text x="440" y="783">• Rendu : métal brossé, reflets verticaux très subtils</text>
+  </g>
+
+  <g transform="translate(60,920)">
+    <rect x="0" y="0" width="1160" height="290" fill="#0d1226"/>
+    <rect x="0" y="0" width="40" height="290" fill="url(#texB)"/>
+    <rect x="1120" y="0" width="40" height="290" fill="url(#texB)"/>
+    <rect x="0" y="0" width="1160" height="20" fill="url(#texB)"/>
+    <rect x="40" y="0" width="3" height="290" fill="#39d0ff" opacity="0.22"/>
+    <rect x="1117" y="0" width="3" height="290" fill="#39d0ff" opacity="0.22"/>
+    <rect x="0" y="17" width="1160" height="3" fill="#39d0ff" opacity="0.22"/>
+    <g class="bB"></g>
+    <circle cx="580" cy="225" r="16" fill="#cfe8ff" opacity="0.18"/>
+    <circle cx="580" cy="225" r="9" fill="#ffffff"/>
+  </g>
+
+  <!-- ================= PANNEAU STYLE C ================= -->
+  <rect x="0" y="1240" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="1260" font-size="15" font-weight="bold" fill="#9fd8ff" text-anchor="middle">STYLE C — Panneau avec rivets — base #22335c — tile 64×64 px</text>
+
+  <rect x="60" y="1280" width="64" height="64" fill="url(#texC)" stroke="#39d0ff" stroke-opacity="0.4"/>
+  <text x="92" y="1365" font-size="12" fill="#7f93c4" text-anchor="middle">tile 1:1 (64×64)</text>
+  <rect x="180" y="1265" width="192" height="192" fill="url(#texC)" stroke="#39d0ff" stroke-opacity="0.4"/>
+  <text x="276" y="1475" font-size="12" fill="#7f93c4" text-anchor="middle">zoom ×3</text>
+
+  <g font-size="13.5" fill="#c9d6f2">
+    <text x="440" y="1290" font-weight="bold" fill="#e8eefc">Spécification de la tile (64×64 px)</text>
+    <text x="440" y="1315">• Base : #22335c + dégradé panneau #263a68 → #1c2a4e</text>
+    <text x="440" y="1337">• Cadre panneau : stroke #141f3a 2 px + reflet haut #3a5185 α0.5</text>
+    <text x="440" y="1359">• Rivets : r = 3,2 px aux 4 coins, dégradé radial #4a639a → #141f3a + reflet blanc α0.35</text>
+    <text x="440" y="1381">• Joint entre panneaux = double ligne de 4 px (lisible en zoom, discret à l'échelle)</text>
+    <text x="440" y="1403">• Rendu : panneaux industriels rivetés</text>
+  </g>
+
+  <g transform="translate(60,1540)">
+    <rect x="0" y="0" width="1160" height="290" fill="#0d1226"/>
+    <rect x="0" y="0" width="40" height="290" fill="url(#texC)"/>
+    <rect x="1120" y="0" width="40" height="290" fill="url(#texC)"/>
+    <rect x="0" y="0" width="1160" height="20" fill="url(#texC)"/>
+    <rect x="40" y="0" width="3" height="290" fill="#39d0ff" opacity="0.22"/>
+    <rect x="1117" y="0" width="3" height="290" fill="#39d0ff" opacity="0.22"/>
+    <rect x="0" y="17" width="1160" height="3" fill="#39d0ff" opacity="0.22"/>
+    <g class="bC"></g>
+    <circle cx="580" cy="225" r="16" fill="#cfe8ff" opacity="0.18"/>
+    <circle cx="580" cy="225" r="9" fill="#ffffff"/>
+  </g>
+
+  <!-- ================= PANNEAU SPEC & RECOMMANDATION ================= -->
+  <rect x="0" y="1860" width="1280" height="30" fill="#0e1530"/>
+  <text x="640" y="1880" font-size="15" font-weight="bold" fill="#eaf4ff" text-anchor="middle">Issue #14 — Tableau comparatif, recommandation DA et note d'implémentation (aucun .cs modifié)</text>
+  <rect x="0" y="1890" width="1280" height="670" fill="#0e1530"/>
+
+  <g font-size="14">
+    <rect x="60" y="1910" width="1160" height="30" fill="#1b2a4a"/>
+    <text x="80"  y="1930" font-weight="bold" fill="#9fd8ff">Critère</text>
+    <text x="400" y="1930" font-weight="bold" fill="#9fd8ff">Style A — briques/tech</text>
+    <text x="700" y="1930" font-weight="bold" fill="#9fd8ff">Style B — métal brossé</text>
+    <text x="1010" y="1930" font-weight="bold" fill="#9fd8ff">Style C — panneaux rivets</text>
+
+    <text x="80" y="1962" fill="#ffffff">Contraste vs base #22335c</text>
+    <text x="400" y="1962" fill="#c9d6f2">faible (#141f3a, ΔL ≈ 8%)</text>
+    <text x="700" y="1962" fill="#c9d6f2">très faible (stries α ≤ 0.06)</text>
+    <text x="1010" y="1962" fill="#c9d6f2">moyen (cadre 2 px + rivets)</text>
+
+    <text x="80" y="1988" fill="#ffffff">Cohérence thème CasseBrique</text>
+    <text x="400" y="1988" fill="#8ef0a0" font-weight="bold">forte (maçonnerie = écho aux briques)</text>
+    <text x="700" y="1988" fill="#c9d6f2">neutre (industriel froid)</text>
+    <text x="1010" y="1988" fill="#c9d6f2">moyenne (panneaux HUD-like)</text>
+
+    <text x="80" y="2014" fill="#ffffff">Lisibilité à l'échelle réelle</text>
+    <text x="400" y="2014" fill="#c9d6f2">bonne (lignes fines, murs en retrait)</text>
+    <text x="700" y="2014" fill="#c9d6f2">bonne, mais stries verticales</text>
+    <text x="700" y="2032" fill="#c9d6f2">denses sur murs G/D étroits (1u)</text>
+    <text x="1010" y="2014" fill="#ffb3b3">1 panneau ≈ 60 px = toute la largeur</text>
+    <text x="1010" y="2032" fill="#ffb3b3">du mur latéral : cadre/rivets tassés</text>
+
+    <text x="80" y="2058" fill="#ffffff">Tiling murs G/D (1×14u) + plafond (21×1u)</text>
+    <text x="400" y="2058" fill="#8ef0a0">lignes horizontales continues, joints décalés propres</text>
+    <text x="700" y="2058" fill="#c9d6f2">stries continues, risque de moiré vertical</text>
+    <text x="1010" y="2058" fill="#c9d6f2">joints de panneaux visibles en quinconce</text>
+
+    <text x="80" y="2084" fill="#ffffff">Génération PNG 64×64 procédurale</text>
+    <text x="400" y="2084" fill="#8ef0a0">~10 fillRect, poids mini, zéro couture</text>
+    <text x="700" y="2084" fill="#c9d6f2">dégradé + ~11 lignes</text>
+    <text x="1010" y="2084" fill="#c9d6f2">cadre + 4 rivets (dégradés radiaux)</text>
+
+    <text x="80" y="2110" fill="#ffffff">Lisibilité gameplay (DA v2 : murs en retrait)</text>
+    <text x="400" y="2110" fill="#8ef0a0" font-weight="bold">excellente — balle/briques restent le focus</text>
+    <text x="700" y="2110" fill="#c9d6f2">correcte</text>
+    <text x="1010" y="2110" fill="#c9d6f2">correcte, mais bruit de rivets</text>
+  </g>
+
+  <!-- Recommandation -->
+  <rect x="60" y="2140" width="1160" height="150" rx="10" fill="#12203f" stroke="#39d0ff" stroke-opacity="0.35"/>
+  <text x="80" y="2170" font-size="16" font-weight="bold" fill="#39d0ff">✔ RECOMMANDATION DA : STYLE A — briques / tech</text>
+  <g font-size="13.5" fill="#c9d6f2">
+    <text x="80" y="2196">1. Cohérence thématique : des murs en maçonnerie tech sombre font écho aux briques cassables sans concurrencer leurs couleurs vives.</text>
+    <text x="80" y="2220">2. Lisibilité : contraste ΔL ≈ 8% entre #141f3a et #22335c → les murs restent en arrière-plan, la balle (focus) et les briques restent lisibles (cohérent DA v2).</text>
+    <text x="80" y="2244">3. Tiling propre sur les 3 murs réels (MurGauche/Droit 1×14u, MurHaut 21×1u) : lignes horizontales continues, aucun joint visible à 60 px de large.</text>
+    <text x="80" y="2268">4. Implémentation : PNG 64×64 généré procéduralement (~10 fillRect, code vanilla), bords de tile continus → zéro couture en tiling Unity.</text>
+  </g>
+
+  <g font-size="13" fill="#7f93c4" text-anchor="middle">
+    <text x="640" y="2330">Note d'implémentation : murs latéraux = 1u de large (≈60 px écran) → tile 64×64 affichée à ~0,94 en x, ou tile 60×64 si pixel-perfect exigé. Plafond 21u → ~19 répétitions de la tile 64 px.</text>
+    <text x="640" y="2354">Texture prévue : PNG 64×64 tiling (Sprite Mode = Tiled ou Material avec offset/tiling), généré procéduralement en code vanilla — aucun sprite dessiné à la main.</text>
+    <text x="640" y="2390" font-size="13" font-weight="bold" fill="#e8eefc">Maquette issue-14-texture-murs — aucun fichier .cs modifié — soumise à validation de Dom AVANT tout code.</text>
+  </g>
+
+  <script><![CDATA[
+    const NS = 'http://www.w3.org/2000/svg';
+    const colors = ['#e84d4d', '#f29a38', '#f2d13d', '#59d668', '#6680f2'];
+    // 2 rangées de briques colorées dans chaque aperçu de scène (contexte gameplay)
+    document.querySelectorAll('.bA, .bB, .bC').forEach(g => {
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < 8; col++) {
+          const r = document.createElementNS(NS, 'rect');
+          r.setAttribute('x', 100 + col * 128);
+          r.setAttribute('y', 60 + row * 38);
+          r.setAttribute('width', 124);
+          r.setAttribute('height', 32);
+          r.setAttribute('rx', 6);
+          r.setAttribute('fill', colors[(row + col) % 5]);
+          g.appendChild(r);
+        }
+      }
+    });
+  ]]></script>
+</svg>
