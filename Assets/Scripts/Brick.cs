@@ -13,7 +13,7 @@ public class Brick : MonoBehaviour
     public int points = 10;
 
     private SpriteRenderer sr;
-    private UnityEngine.UI.Text label; // chiffre des coups restants (option D maquette #13)
+    private TextMesh label; // TextMesh 3D (pas UI Text qui nécessite un Canvas)
     private Color baseColor; // couleur de colonne (arc-en-ciel)
 
     void Awake()
@@ -36,30 +36,40 @@ public class Brick : MonoBehaviour
             f = Mathf.Clamp(f, 0.5f, 1f);
             sr.color = Color.Lerp(baseColor * 0.5f, baseColor, f);
 
-            // Chiffre centré (créé lazily)
+            // Chiffre centré en TextMesh 3D (visible sans Canvas, contrairement à UI.Text)
             if (label == null)
             {
-                var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                if (font == null) return;
                 var go = new GameObject("HitsLabel");
                 go.transform.SetParent(transform, false);
-                go.transform.localPosition = Vector3.zero;
-                go.transform.localScale = Vector3.one * 0.02f;
-                var rt = go.AddComponent<RectTransform>();
-                rt.sizeDelta = new Vector2(50f, 20f);
-                label = go.AddComponent<UnityEngine.UI.Text>();
-                label.font = font;
-                label.fontSize = 20; // maquette #13: 20px (was 18)
-                label.fontStyle = FontStyle.Bold;
-                label.alignment = TextAnchor.MiddleCenter;
+                go.transform.localPosition = new Vector3(0f, 0f, -0.1f); // devant la brique
+                go.transform.localScale = Vector3.one * 0.3f; // taille monde ~0.3u
+                label = go.AddComponent<TextMesh>();
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sortingOrder = 10; // devant les briques
+                label.fontSize = 100; // en unités locales, avec scale 0.3 → ~30px monde
+                label.alignment = TextAlignment.Center;
+                label.anchor = TextAnchor.MiddleCenter;
                 label.color = Color.white;
-                label.horizontalOverflow = HorizontalWrapMode.Overflow;
-                label.verticalOverflow = VerticalWrapMode.Overflow;
-                var outline = go.AddComponent<UnityEngine.UI.Outline>();
-                outline.effectColor = new Color(0f, 0f, 0f, 0.45f);
-                outline.effectDistance = new Vector2(3f, 3f); // contour 3px maquette #13
+                label.fontStyle = FontStyle.Bold;
+                // Contour sombre via un deuxième TextMesh décalé derrière
+                var go2 = new GameObject("HitsLabelOutline");
+                go2.transform.SetParent(transform, false);
+                go2.transform.localPosition = new Vector3(0.01f, -0.01f, -0.11f);
+                go2.transform.localScale = Vector3.one * 0.3f;
+                var label2 = go2.AddComponent<TextMesh>();
+                var mr2 = go2.AddComponent<MeshRenderer>();
+                mr2.sortingOrder = 9;
+                label2.fontSize = 100;
+                label2.alignment = TextAlignment.Center;
+                label2.anchor = TextAnchor.MiddleCenter;
+                label2.color = new Color(0f, 0f, 0f, 0.45f);
+                label2.fontStyle = FontStyle.Bold;
+                // Stocke les deux pour mise à jour
+                go2.name = "HitsLabelOutline";
             }
             label.text = hitPoints.ToString();
+            var outline = transform.Find("HitsLabelOutline")?.GetComponent<TextMesh>();
+            if (outline != null) outline.text = hitPoints.ToString();
         }
         catch (System.Exception) { /* batchmode: ignore */ }
     }

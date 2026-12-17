@@ -255,10 +255,8 @@ public static class DiagRunner
         if (bricks.Length == 0) return false;
         foreach (var b in bricks)
         {
-            var label = b.transform.Find("HitsLabel");
-            if (label == null) return false;
-            var txt = label.GetComponent<UnityEngine.UI.Text>();
-            if (txt == null || txt.text != b.hitPoints.ToString()) return false;
+            var label = b.transform.Find("HitsLabel")?.GetComponent<TextMesh>();
+            if (label == null || label.text != b.hitPoints.ToString()) return false;
         }
         return true;
     }
