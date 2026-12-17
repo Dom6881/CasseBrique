@@ -221,7 +221,7 @@ public static class Etape2SceneBuilder
     private static Text CreateText(Transform parent, Sprite pillSprite, Font font, string name, string content, int fontSize,
         Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta, Vector2 pivot, TextAnchor alignment, bool withBackground = true, FontStyle fontStyle = FontStyle.Normal, Color? textColor = null)
     {
-        // Pastille sombre derrière le texte (lisibilité, maquette v2) — désactivée pour le message central
+        // Pastille sombre derrière le texte (maquette v2 : 294×45, pos x=126 y=-39, #0e1830 α0.55)
         if (pillSprite != null && withBackground)
         {
             var bg = new GameObject(name + "Bg", typeof(RectTransform), typeof(Image));
@@ -229,16 +229,17 @@ public static class Etape2SceneBuilder
             var brt = (RectTransform)bg.transform;
             brt.anchorMin = anchorMin;
             brt.anchorMax = anchorMax;
-            brt.anchoredPosition = anchoredPos;
-            brt.pivot = pivot;
-            brt.sizeDelta = sizeDelta + new Vector2(-6f, -3f);
+            // Position pastille = position maquette (x=84@720p=126@1080p, y=26@720p=39@1080p)
+            // Score: (0,1) ancré → (126, -39) ; Vies: (1,1) ancré → (-126, -39)
+            brt.anchoredPosition = new Vector2(anchoredPos.x > 0 ? 126f : -126f, -39f);
+            brt.pivot = new Vector2(anchoredPos.x > 0 ? 0f : 1f, 1f);
+            brt.sizeDelta = new Vector2(294f, 45f); // 196×30@720p × 1.5
             var img = bg.GetComponent<Image>();
-            img.sprite = null; // pas de sprite = couleur unie exacte, pas de déformation
-            img.color = new Color32(14, 24, 48, 255); // #0e1830 OPAQUE (pas d'alpha = pas de blend linear foireux)
+            img.sprite = null; // couleur unie exacte
+            img.color = new Color32(14, 24, 48, 140); // #0e1830 α0.55 (maquette)
             img.type = Image.Type.Simple;
-            // Liseré blanc discret α0.08 (maquette v2) à la place du cyan vif
             var outline = bg.AddComponent<Outline>();
-            outline.effectColor = new Color32(255, 255, 255, 20); // blanc α0.08 exact
+            outline.effectColor = new Color32(255, 255, 255, 20); // blanc α0.08
             outline.effectDistance = new Vector2(1.5f, 1.5f);
         }
 
