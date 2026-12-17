@@ -99,12 +99,22 @@ public static class Etape2SceneBuilder
             { "MurGauche", new Vector2(1f, 14f)  },
             { "MurDroit",  new Vector2(1f, 14f)  },
         };
+        // Positions Y des murs (caméra ortho 6 → écran de y=-6 à y=+6)
+        // MurHaut: face inférieure à y=5.67 (visible en haut, comme maquette 20px/720px)
+        var wallPosY = new Dictionary<string, float> {
+            { "MurHaut",   6.17f },  // 5.67 + 0.5 (hauteur 1u)
+            { "MurGauche", 0f },
+            { "MurDroit",  0f },
+        };
         foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
         {
             var wall = GameObject.Find(wallName);
             if (wall == null) { Debug.LogError("Mur introuvable : " + wallName); continue; }
             var col = wall.GetComponent<BoxCollider2D>();
             if (col != null) col.sharedMaterial = bouncy;
+            // Repositionne le mur pour qu'il soit visible dans le champ caméra
+            var wp = wall.transform.position;
+            wall.transform.position = new Vector3(wp.x, wallPosY[wallName], wp.z);
             var sr = wall.GetComponent<SpriteRenderer>();
             if (sr != null)
             {
