@@ -9,7 +9,18 @@ Mission : implémenter UNE feature/fix à la fois, de bout en bout.
 Workflow : branche feat/<sujet> ou fix/<sujet> depuis main → code + test headless (batchmode, copie scratch si l'éditeur est ouvert) → commit clair → push → PR vers main dont la description termine par « Closes #N ».
 Règles : jamais de push direct sur main ; jamais de secrets dans le code ; build Windows via BuildPlayerScript (Builds/ gitignoré) ; scènes générées via Etape2SceneBuilder (menu CasseBrique → Build Etape 2).
 Vérifie après chaque push que les chemins modifiés sont ceux attendus.
+
+## ⚠️ PIÈGES CONNUS Unity 2D (à éviter absolument — causent des itérations inutiles)
+
+1. **UI.Text sans Canvas = INVISIBLE** : en monde 2D (SpriteRenderer), utiliser `TextMesh` (3D text), PAS `UnityEngine.UI.Text` qui nécessite un Canvas parent. Pour du texte sur des sprites en monde, TextMesh + MeshRenderer avec sortingOrder élevé.
+2. **SpriteRenderer en Tiled** : utiliser `sr.drawMode = SpriteDrawMode.Tiled` + `sr.size` (unités monde) + `localScale = Vector3.one`. Ne PAS compter sur localScale pour la taille (ça étire le sprite au lieu de tiler).
+3. **BoxCollider2D et localScale** : le collider size est indépendant du localScale. Toujours définir `col.size` explicitement quand on change localScale.
+4. **Color space URP linear** : les `new Color(r,g,b,a)` avec alpha < 1 sont blendés en linear → couleur déformée. Utiliser `Color32(r,g,b,a)` ou `ColorUtility.TryParseHtmlString("#HEX")` pour du sRGB exact.
+5. **Objets hors caméra** : caméra ortho size 6 → visible de y=-6 à y=+6. Tout objet au-delà est invisible (vérifier les positions).
+6. **FindObjectsByType** : ne pas passer `FindObjectsSortMode` (déprécié CS0618), utiliser `FindObjectsByType<T>()` seul.
+7. **UI.Text couleur partielle** : legacy Text = monochrome. Pour icône colorée + texte, utiliser des Text séparés bien positionnés (pivot milieu pour centrage vertical).
+8. **Batchmode sans éditeur** : `Resources.GetBuiltinResource<Font>` peut retourner null → toujours guard avec try/catch ou null-check.
 """
 
 [tools.bash]
-permission = "ask"
+permission = "allow"
