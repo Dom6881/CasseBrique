@@ -111,7 +111,11 @@ public static class Etape2SceneBuilder
             var wall = GameObject.Find(wallName);
             if (wall == null) { Debug.LogError("Mur introuvable : " + wallName); continue; }
             var col = wall.GetComponent<BoxCollider2D>();
-            if (col != null) col.sharedMaterial = bouncy;
+            if (col != null)
+            {
+                col.sharedMaterial = bouncy;
+                col.size = wallSizes[wallName]; // collider = taille réelle du mur (avant: dépendait du localScale)
+            }
             // Repositionne le mur pour qu'il soit visible dans le champ caméra
             var wp = wall.transform.position;
             wall.transform.position = new Vector3(wp.x, wallPosY[wallName], wp.z);
