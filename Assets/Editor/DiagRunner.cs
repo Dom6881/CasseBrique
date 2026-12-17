@@ -52,6 +52,8 @@ public static class DiagRunner
         Test("CA-12 Sprites embarqués (White16, RoundedWhite, Glow, WallTexture, BrickShape)", TestSpritesExist);
         Test("CA-13 Police Inter embarquée", TestFontExists);
         Test("CA-14 Sprite briques = BrickShape.png (coins R=13px, conforme maquette)", TestBrickSpriteShape);
+        Test("CA-15 Briques ont hitPoints entre 1 et max selon niveau (issue #13)", TestBrickHitPoints);
+        Test("CA-16 Chaque brique affiche son nombre de coups (label Text présent)", TestBrickHitLabel);
 
         Debug.Log("[DiagRunner] === FIN DES TESTS HEADLESS ===");
         Debug.Log("[DiagRunner] Résultat : " + _passCount + " ✅ PASS / " + _failCount + " ❌ FAIL");
@@ -226,5 +228,38 @@ public static class DiagRunner
     {
         var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Fonts/Inter-Regular.ttf");
         return font != null;
+    }
+
+    private static bool TestBrickHitPoints()
+    {
+        // Générer le niveau si besoin
+        var lm = UnityEngine.Object.FindObjectsByType<LevelManager>();
+        if (lm.Length > 0 && UnityEngine.Object.FindObjectsByType<Brick>().Length == 0)
+        {
+            var m = typeof(LevelManager).GetMethod("SpawnLevel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            m?.Invoke(lm[0], null);
+        }
+        var bricks = UnityEngine.Object.FindObjectsByType<Brick>();
+        if (bricks.Length == 0) return false;
+        foreach (var b in bricks)
+        {
+            if (b.hitPoints < 1 || b.hitPoints > 10) return false;
+            if (b.maxHitPoints < b.hitPoints) return false;
+        }
+        return true;
+    }
+
+    private static bool TestBrickHitLabel()
+    {
+        var bricks = UnityEngine.Object.FindObjectsByType<Brick>();
+        if (bricks.Length == 0) return false;
+        foreach (var b in bricks)
+        {
+            var label = b.transform.Find("HitsLabel");
+            if (label == null) return false;
+            var txt = label.GetComponent<UnityEngine.UI.Text>();
+            if (txt == null || txt.text != b.hitPoints.ToString()) return false;
+        }
+        return true;
     }
 }

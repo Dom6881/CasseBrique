@@ -99,6 +99,13 @@ public class LevelManager : MonoBehaviour
                 go.AddComponent<BoxCollider2D>();
                 var brick = go.AddComponent<Brick>();
                 brick.points = (rows - row) * 10;
+                // Distribution aléatoire des coups selon le niveau (issue #13)
+                // Niveau 1: 1-3, puis la plage s'élargit jusqu'à 1-10
+                int maxHits = Mathf.Min(3 + (level - 1) * 2, 10);
+                int minHits = 1;
+                brick.hitPoints = Random.Range(minHits, maxHits + 1);
+                brick.maxHitPoints = brick.hitPoints;
+                brick.RefreshVisual();
             }
         }
 
