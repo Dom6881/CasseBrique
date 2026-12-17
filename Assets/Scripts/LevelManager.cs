@@ -93,7 +93,7 @@ public class LevelManager : MonoBehaviour
                 go.transform.position = pos;
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = brickSprite;
-                sr.color = RowColors[row % RowColors.Length];
+                sr.color = RowColors[col % RowColors.Length]; // couleur par COLONNE (dégradé horizontal, conforme maquette)
                 Vector2 spriteUnits = brickSprite.rect.size / brickSprite.pixelsPerUnit;
                 go.transform.localScale = new Vector3(BrickSize.x / spriteUnits.x, BrickSize.y / spriteUnits.y, 1f);
                 go.AddComponent<BoxCollider2D>();
