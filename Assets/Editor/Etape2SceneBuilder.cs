@@ -23,7 +23,7 @@ public static class Etape2SceneBuilder
     private const float BrickGap = 0.067f; // petite marge comme sur la maquette (coins arrondis)
     private const int BrickCols = 8;
     private const int BrickRows = 5;
-    private const float BallDiameter = 0.3f;
+    private const float BallDiameter = 0.33f;
 
     [MenuItem("CasseBrique/Build Etape 2 (raquette + balle + briques)")]
     public static void BuildMenu() => Build();
@@ -89,7 +89,7 @@ public static class Etape2SceneBuilder
 
         // Fond sombre (maquette : #0b1026)
         var cam = Camera.main;
-        if (cam != null) cam.backgroundColor = new Color(0.043f, 0.063f, 0.149f); // fond v2 : #0b1830
+        if (cam != null) cam.backgroundColor = new Color32(24, 36, 80, 255); // #182450 stop haut dégradé maquette // fond v2 : #0b1830
 
         // Murs et deathzone : rebondissent / déclenchent
         var wallTexture = EnsureImportedSprite("Assets/Sprites/WallTexture.png", 64); // texture style A (issue #14), 64px = 1u
@@ -129,6 +129,24 @@ public static class Etape2SceneBuilder
                 wall.transform.localScale = Vector3.one; // neutralise l'ancien scale
             }
         }
+
+        // A4: Liseré cyan #39d0ff α0.22 sur les faces intérieures des 3 murs (maquette refonte-v2)
+        var lisereSprite = whiteSprite;
+        foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
+        {
+            var wall = GameObject.Find(wallName);
+            if (wall == null) continue;
+            var lis = new GameObject(wallName + "_Lisere");
+            lis.transform.SetParent(wall.transform, false);
+            var lsr = lis.AddComponent<SpriteRenderer>();
+            lsr.sprite = lisereSprite;
+            lsr.color = new Color32(57, 208, 255, 56); // #39d0ff α0.22
+            lsr.sortingOrder = 5;
+            lsr.drawMode = SpriteDrawMode.Tiled;
+            if (wallName == "MurHaut") { lis.transform.localPosition = new Vector3(0, -0.48f, 0); lsr.size = new Vector2(21.34f, 0.05f); }
+            else { lis.transform.localPosition = new Vector3(wallName == "MurGauche" ? 0.48f : -0.48f, 0, 0); lsr.size = new Vector2(0.05f, 12f); }
+        }
+
         var deathZone = GameObject.Find("DeathZone");
         if (deathZone != null)
         {
@@ -141,7 +159,7 @@ public static class Etape2SceneBuilder
 
         // --- Raquette ---
         var paddle = CreateSprite("Raquette", roundedSprite, new Vector3(0f, -5f, 0f), PaddleSize,
-            new Color(0.36f, 0.64f, 1f)); // dégradé bleu approximé par la couleur
+            new Color32(90, 162, 255, 255)); // #5aa2ff stop haut dégradé maquette
         paddle.AddComponent<BoxCollider2D>();
         var paddleRb = paddle.AddComponent<Rigidbody2D>();
         paddleRb.bodyType = RigidbodyType2D.Kinematic;
@@ -171,7 +189,7 @@ public static class Etape2SceneBuilder
         halo.transform.localScale = new Vector3(0.5f, 0.5f, 1f); // halo réduit (maquette v2, résout #10)
         var haloSr = halo.AddComponent<SpriteRenderer>();
         haloSr.sprite = glowSprite;
-        haloSr.color = new Color(0.81f, 0.91f, 1f, 0.55f);
+        haloSr.color = new Color(1f, 1f, 1f, 0.55f); // cœur blanc #ffffff α0.55
         haloSr.sortingOrder = -1;
 
         // --- Briques : générées au runtime par LevelManager (niveaux, issue #4) ---
@@ -210,7 +228,7 @@ public static class Etape2SceneBuilder
         CreateText(canvasGo.transform, null, font, "LivesIcon", "♥", 22,
             new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-153f, -61.5f), new Vector2(24f, 24f), new Vector2(1f, 0.5f), TextAnchor.MiddleRight, withBackground: false, fontStyle: FontStyle.Bold, textColor: ColorUtility.TryParseHtmlString("#FF6B81", out var colHeart) ? colHeart : Color.red);
         gm.messageText = CreateText(canvasGo.transform, roundedSprite, font, "MessageText", "", 48,
-            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter, withBackground: false);
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1200f, 100f), new Vector2(0.5f, 0.5f), TextAnchor.MiddleCenter, withBackground: false, fontStyle: FontStyle.Bold, textColor: new Color32(234, 244, 255, 230)); // #eaf4ff α0.9 bold
         lm.messageText = gm.messageText;
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -264,9 +282,9 @@ public static class Etape2SceneBuilder
             brt.pivot = new Vector2(anchoredPos.x > 0 ? 0f : 1f, 1f);
             brt.sizeDelta = new Vector2(294f, 45f); // 196×30@720p × 1.5
             var img = bg.GetComponent<Image>();
-            img.sprite = null; // couleur unie exacte
+            img.sprite = pillSprite; // sprite arrondi rx=15 (maquette)
             img.color = new Color32(14, 24, 48, 140); // #0e1830 α0.55 (maquette)
-            img.type = Image.Type.Simple;
+            img.type = Image.Type.Sliced;
             var outline = bg.AddComponent<Outline>();
             outline.effectColor = new Color32(255, 255, 255, 20); // blanc α0.08
             outline.effectDistance = new Vector2(1.5f, 1.5f);
