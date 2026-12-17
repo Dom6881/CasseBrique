@@ -3,18 +3,65 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class Brick : MonoBehaviour
 {
-    [Tooltip("Nombre de coups avant destruction")]
+    [Tooltip("Nombre de coups restants avant destruction")]
     public int hitPoints = 2;
+
+    [Tooltip("Nombre de coups max au départ (pour la teinte)")]
+    public int maxHitPoints = 2;
 
     [Tooltip("Points rapportés à la destruction")]
     public int points = 10;
 
     private SpriteRenderer sr;
+    private UnityEngine.UI.Text label; // chiffre des coups restants (option D maquette #13)
+    private Color baseColor; // couleur de colonne (arc-en-ciel)
 
     void Awake()
     {
         // On garde une référence vers le SpriteRenderer pour changer sa couleur
         sr = GetComponent<SpriteRenderer>();
+        baseColor = sr.color;
+    }
+
+    /// <summary>Crée le label Text (chiffre) enfant de la brique et met à jour visuel (option D : chiffre + teinte).</summary>
+    public void RefreshVisual()
+    {
+        try
+        {
+            if (sr == null) sr = GetComponent<SpriteRenderer>();
+            if (baseColor == default(Color)) baseColor = sr.color;
+
+            // Teinte : facteur linéaire f(h) = 0.5 + (h-1)/18  (10→1.0, 1→0.5) selon maquette #13
+            float f = maxHitPoints > 1 ? 0.5f + (hitPoints - 1f) / (maxHitPoints - 1f) * 0.5f : 1f;
+            f = Mathf.Clamp(f, 0.5f, 1f);
+            sr.color = Color.Lerp(baseColor * 0.5f, baseColor, f);
+
+            // Chiffre centré (créé lazily)
+            if (label == null)
+            {
+                var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                if (font == null) return;
+                var go = new GameObject("HitsLabel");
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = Vector3.zero;
+                go.transform.localScale = Vector3.one * 0.02f;
+                var rt = go.AddComponent<RectTransform>();
+                rt.sizeDelta = new Vector2(50f, 20f);
+                label = go.AddComponent<UnityEngine.UI.Text>();
+                label.font = font;
+                label.fontSize = 18;
+                label.fontStyle = FontStyle.Bold;
+                label.alignment = TextAnchor.MiddleCenter;
+                label.color = Color.white;
+                label.horizontalOverflow = HorizontalWrapMode.Overflow;
+                label.verticalOverflow = VerticalWrapMode.Overflow;
+                var outline = go.AddComponent<UnityEngine.UI.Outline>();
+                outline.effectColor = new Color(0f, 0f, 0f, 0.45f);
+                outline.effectDistance = new Vector2(1.5f, 1.5f);
+            }
+            label.text = hitPoints.ToString();
+        }
+        catch (System.Exception) { /* batchmode: ignore */ }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -26,14 +73,13 @@ public class Brick : MonoBehaviour
             {
                 if (LevelManager.Instance != null) LevelManager.Instance.BrickDestroyed();
                 if (GameManager.Instance != null) GameManager.Instance.AddScore(points);
-                SpawnBurst(sr.color); // particules de la couleur de la brique
+                SpawnBurst(baseColor); // particules de la couleur de la brique
                 Sfx.Play(180f, 0.15f); // destruction : son grave
                 Destroy(gameObject);
             }
             else
             {
-                // Premier coup : la brique change de couleur (assombrie) + bip
-                sr.color = Color.Lerp(sr.color, Color.gray, 0.5f);
+                RefreshVisual(); // met à jour chiffre + teinte à chaque impact
                 Sfx.Play(240f, 0.06f);
             }
         }
