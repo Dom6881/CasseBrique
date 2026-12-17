@@ -12,6 +12,7 @@ public class LevelManager : MonoBehaviour
 
     [Header("Références")]
     public Sprite brickSprite;
+    public Sprite[] digitSprites; // 0-9, chargés depuis Assets/Sprites/Digits/
     public Ball ball;
     public Text messageText;
 

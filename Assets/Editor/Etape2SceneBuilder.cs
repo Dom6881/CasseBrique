@@ -202,6 +202,9 @@ public static class Etape2SceneBuilder
         gm.ball = ballCtrl;
         var lm = gmGo.AddComponent<LevelManager>();
         lm.brickSprite = EnsureImportedSprite("Assets/Sprites/BrickShape.png", 64); // coins R=13px comme maquette (rx=7/34px)
+        lm.digitSprites = new Sprite[10];
+        for (int i = 0; i < 10; i++)
+            lm.digitSprites[i] = EnsureImportedSprite($"Assets/Sprites/Digits/{i}.png", 32); // sprites chiffres pixel-perfect
         lm.ball = ballCtrl;
 
         var canvasGo = new GameObject("HUD", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

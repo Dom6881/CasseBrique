@@ -13,7 +13,7 @@ public class Brick : MonoBehaviour
     public int points = 10;
 
     private SpriteRenderer sr;
-    private TextMesh label; // TextMesh 3D (pas UI Text qui nécessite un Canvas)
+    private SpriteRenderer digitSr; // sprite chiffre (solution pixel-perfect, pas de TextMesh)
     private Color baseColor; // couleur de colonne (arc-en-ciel)
 
     void Awake()
@@ -34,48 +34,24 @@ public class Brick : MonoBehaviour
             // Teinte échelle ABSOLUE 1-10 (maquette #13): f(h) = 0.5 + (h-1)/18
             float f = 0.5f + (hitPoints - 1f) / 18f;
             f = Mathf.Clamp(f, 0.5f, 1f);
-            sr.color = baseColor * f; // teinte exacte maquette: f=0.5+(h-1)/18
+            sr.color = baseColor * f;
 
-            // Chiffre centré en TextMesh 3D (visible sans Canvas, contrairement à UI.Text)
-            if (label == null)
+            // Chiffre en sprite PNG (Assets/Sprites/Digits/N.png) — pixel perfect, embed dans le build
+            if (digitSr == null)
             {
-                var go = new GameObject("HitsLabel");
+                var go = new GameObject("Digit");
                 go.transform.SetParent(transform, false);
-                go.transform.localPosition = new Vector3(0f, 0f, -0.1f); // devant la brique
-                go.transform.localScale = Vector3.one * 0.01f;
-                var mr = go.AddComponent<MeshRenderer>();
-                mr.sortingOrder = 10; // devant les briques
-                label = go.AddComponent<TextMesh>();
-                label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); // fallback build-safe (Inter géré via Canvas HUD)
-                if (label.font != null) mr.material = label.font.material;
-                label.fontSize = 30; label.characterSize = 1f; // 30 × 1 × 0.01 = 0.3u = 18px visuel
-                label.alignment = TextAlignment.Center;
-                label.anchor = TextAnchor.MiddleCenter;
-                label.color = Color.white;
-                label.fontStyle = FontStyle.Bold;
-                // Contour sombre via un deuxième TextMesh décalé derrière
-                var go2 = new GameObject("HitsLabelOutline");
-                go2.transform.SetParent(transform, false);
-                go2.transform.localPosition = new Vector3(0.01f, -0.01f, -0.002f); // contour décalé en unités locales
-                go2.transform.localScale = Vector3.one * 0.01f;
-                var mr2 = go2.AddComponent<MeshRenderer>();
-                mr2.sortingOrder = 9;
-                var label2 = go2.AddComponent<TextMesh>();
-                label2.font = label.font;
-                if (label2.font != null) mr2.material = label2.font.material;
-                label2.fontSize = 30; label2.characterSize = 1f;
-                label2.alignment = TextAlignment.Center;
-                label2.anchor = TextAnchor.MiddleCenter;
-                label2.color = new Color(0f, 0f, 0f, 0.45f);
-                label2.fontStyle = FontStyle.Bold;
-                // Stocke les deux pour mise à jour
-                go2.name = "HitsLabelOutline";
+                go.transform.localPosition = new Vector3(0f, 0f, -0.1f);
+                // Sprite 32×48 px, PPU 32 → 1×1.5u. On veut ~0.25u de haut → scale 0.17
+                go.transform.localScale = Vector3.one * 0.17f;
+                digitSr = go.AddComponent<SpriteRenderer>();
+                digitSr.sortingOrder = 10;
             }
-            label.text = hitPoints.ToString();
-            var outline = transform.Find("HitsLabelOutline")?.GetComponent<TextMesh>();
-            if (outline != null) outline.text = hitPoints.ToString();
+            var sprites = LevelManager.Instance != null ? LevelManager.Instance.digitSprites : null;
+            if (sprites != null && hitPoints >= 0 && hitPoints < sprites.Length)
+                digitSr.sprite = sprites[hitPoints];
         }
-        catch (System.Exception) { /* batchmode: ignore */ }
+        catch (System.Exception) { }
     }
 
     void OnCollisionEnter2D(Collision2D collision)

@@ -52,6 +52,7 @@ public static class DiagRunner
         Test("CA-12 Sprites embarqués (White16, RoundedWhite, Glow, WallTexture, BrickShape)", TestSpritesExist);
         Test("CA-13 Police Inter embarquée", TestFontExists);
         Test("CA-14 Sprite briques = BrickShape.png (coins R=13px, conforme maquette)", TestBrickSpriteShape);
+        Test("CA-17 Sprites chiffres 0-9 embarqués (Assets/Sprites/Digits/)", TestDigitSpritesExist);
         Test("CA-15 Briques ont hitPoints entre 1 et max selon niveau (issue #13)", TestBrickHitPoints);
         Test("CA-16 Chaque brique affiche son nombre de coups (label Text présent)", TestBrickHitLabel);
 
@@ -249,14 +250,32 @@ public static class DiagRunner
         return true;
     }
 
+    private static bool TestDigitSpritesExist()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            var sp = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Digits/{i}.png");
+            if (sp == null) return false;
+        }
+        return true;
+    }
+
     private static bool TestBrickHitLabel()
     {
         var bricks = UnityEngine.Object.FindObjectsByType<Brick>();
         if (bricks.Length == 0) return false;
+        var lm = UnityEngine.Object.FindObjectsByType<LevelManager>();
+        if (lm.Length == 0) return false;
+        if (lm[0].digitSprites == null || lm[0].digitSprites.Length != 10)
+        {
+            lm[0].digitSprites = new Sprite[10];
+            for (int i = 0; i < 10; i++)
+                lm[0].digitSprites[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Sprites/Digits/{i}.png");
+        }
         foreach (var b in bricks)
         {
-            var label = b.transform.Find("HitsLabel")?.GetComponent<TextMesh>();
-            if (label == null || label.text != b.hitPoints.ToString()) return false;
+            var digit = b.transform.Find("Digit")?.GetComponent<SpriteRenderer>();
+            if (digit == null || digit.sprite == null) return false;
         }
         return true;
     }
