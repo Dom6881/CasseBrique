@@ -49,8 +49,9 @@ public static class DiagRunner
         Test("CA-11 Toutes les briques détruites = message GAGNÉ", TestWinCondition);
 
         // 3. Build player (vérification statique)
-        Test("CA-12 Sprites embarqués (White16, RoundedWhite, Glow)", TestSpritesExist);
+        Test("CA-12 Sprites embarqués (White16, RoundedWhite, Glow, WallTexture, BrickShape)", TestSpritesExist);
         Test("CA-13 Police Inter embarquée", TestFontExists);
+        Test("CA-14 Sprite briques = BrickShape.png (coins R=13px, conforme maquette)", TestBrickSpriteShape);
 
         Debug.Log("[DiagRunner] === FIN DES TESTS HEADLESS ===");
         Debug.Log("[DiagRunner] Résultat : " + _passCount + " ✅ PASS / " + _failCount + " ❌ FAIL");
@@ -203,19 +204,22 @@ public static class DiagRunner
 
     private static bool TestSpritesExist()
     {
-        string[] sprites = { "White16", "RoundedWhite", "Glow" };
+        string[] sprites = { "White16", "RoundedWhite", "Glow", "WallTexture", "BrickShape" };
         foreach (var s in sprites)
         {
-            var sprite = Resources.Load<Sprite>(s);
-            if (sprite == null)
-            {
-                // Essayer via AssetDatabase (les sprites sont dans Assets/Sprites/)
-                var path = "Assets/Sprites/" + s + ".png";
-                sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-                if (sprite == null) return false;
-            }
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/" + s + ".png");
+            if (sprite == null) return false;
         }
         return true;
+    }
+
+    private static bool TestBrickSpriteShape()
+    {
+        // Vérifie que le sprite utilisé pour les briques est bien BrickShape.png
+        var lm = UnityEngine.Object.FindObjectsByType<LevelManager>();
+        if (lm.Length == 0) return false;
+        var expected = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/BrickShape.png");
+        return lm[0].brickSprite == expected;
     }
 
     private static bool TestFontExists()
