@@ -34,7 +34,7 @@ public class Brick : MonoBehaviour
             // Teinte échelle ABSOLUE 1-10 (maquette #13): f(h) = 0.5 + (h-1)/18
             float f = 0.5f + (hitPoints - 1f) / 18f;
             f = Mathf.Clamp(f, 0.5f, 1f);
-            sr.color = Color.Lerp(baseColor * 0.5f, baseColor, f);
+            sr.color = baseColor * f; // teinte exacte maquette: f=0.5+(h-1)/18
 
             // Chiffre centré en TextMesh 3D (visible sans Canvas, contrairement à UI.Text)
             if (label == null)
@@ -42,8 +42,10 @@ public class Brick : MonoBehaviour
                 var go = new GameObject("HitsLabel");
                 go.transform.SetParent(transform, false);
                 go.transform.localPosition = new Vector3(0f, 0f, -0.1f); // devant la brique
-                go.transform.localScale = Vector3.one * 0.3f; // taille monde ~0.3u
+                go.transform.localScale = Vector3.one * 0.25f; // taille monde ~0.3u
                 label = go.AddComponent<TextMesh>();
+                label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                if (label.font != null) mr.material = label.font.material;
                 var mr = go.AddComponent<MeshRenderer>();
                 mr.sortingOrder = 10; // devant les briques
                 label.fontSize = 100; // en unités locales, avec scale 0.3 → ~30px monde
@@ -55,8 +57,10 @@ public class Brick : MonoBehaviour
                 var go2 = new GameObject("HitsLabelOutline");
                 go2.transform.SetParent(transform, false);
                 go2.transform.localPosition = new Vector3(0.01f, -0.01f, -0.11f);
-                go2.transform.localScale = Vector3.one * 0.3f;
+                go2.transform.localScale = Vector3.one * 0.25f;
                 var label2 = go2.AddComponent<TextMesh>();
+                label2.font = label.font;
+                if (label2.font != null) mr2.material = label2.font.material;
                 var mr2 = go2.AddComponent<MeshRenderer>();
                 mr2.sortingOrder = 9;
                 label2.fontSize = 100;

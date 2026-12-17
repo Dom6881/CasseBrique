@@ -24,3 +24,6 @@ Vérifie après chaque push que les chemins modifiés sont ceux attendus.
 
 [tools.bash]
 permission = "allow"
+
+## 📐 RÈGLE SPEC TECHNIQUE — appliquer à la lettre
+Quand une maquette validée contient un panneau « SPEC TECHNIQUE », applique les valeurs EXACTEMENT (hex, px, formules, positions) sans interprétation ni "amélioration". Toute déviation = ❌ revue conformité. Convertir mécaniquement: maquette 1280×720 → canvas 1920×1080 (×1.5) → monde (1u = 60px maquette).
