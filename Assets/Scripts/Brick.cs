@@ -46,9 +46,9 @@ public class Brick : MonoBehaviour
                 var mr = go.AddComponent<MeshRenderer>();
                 mr.sortingOrder = 10; // devant les briques
                 label = go.AddComponent<TextMesh>();
-                label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); // fallback build-safe (Inter géré via Canvas HUD)
                 if (label.font != null) mr.material = label.font.material;
-                label.fontSize = 100; // en unités locales, avec scale 0.3 → ~30px monde
+                label.fontSize = 80; // avec scale 0.25 → 20px monde (maquette #13)
                 label.alignment = TextAlignment.Center;
                 label.anchor = TextAnchor.MiddleCenter;
                 label.color = Color.white;
@@ -56,14 +56,14 @@ public class Brick : MonoBehaviour
                 // Contour sombre via un deuxième TextMesh décalé derrière
                 var go2 = new GameObject("HitsLabelOutline");
                 go2.transform.SetParent(transform, false);
-                go2.transform.localPosition = new Vector3(0.01f, -0.01f, -0.11f);
+                go2.transform.localPosition = new Vector3(0.05f, -0.05f, -0.11f); // contour ~3px
                 go2.transform.localScale = Vector3.one * 0.25f;
                 var mr2 = go2.AddComponent<MeshRenderer>();
                 mr2.sortingOrder = 9;
                 var label2 = go2.AddComponent<TextMesh>();
                 label2.font = label.font;
                 if (label2.font != null) mr2.material = label2.font.material;
-                label2.fontSize = 100;
+                label2.fontSize = 80;
                 label2.alignment = TextAlignment.Center;
                 label2.anchor = TextAnchor.MiddleCenter;
                 label2.color = new Color(0f, 0f, 0f, 0.45f);
