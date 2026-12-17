@@ -91,6 +91,7 @@ public static class Etape2SceneBuilder
         if (cam != null) cam.backgroundColor = new Color(0.043f, 0.063f, 0.149f); // fond v2 : #0b1830
 
         // Murs et deathzone : rebondissent / déclenchent
+        var wallTexture = EnsureImportedSprite("Assets/Sprites/WallTexture.png", 64); // texture style A (issue #14)
         foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
         {
             var wall = GameObject.Find(wallName);
@@ -98,7 +99,13 @@ public static class Etape2SceneBuilder
             var col = wall.GetComponent<BoxCollider2D>();
             if (col != null) col.sharedMaterial = bouncy;
             var sr = wall.GetComponent<SpriteRenderer>();
-            if (sr != null) sr.color = new Color(0.13f, 0.2f, 0.36f); // #22335c
+            if (sr != null)
+            {
+                sr.sprite = wallTexture; // texture tiling au lieu de couleur unie
+                sr.color = Color.white; // laisse voir la texture telle quelle
+                sr.drawMode = SpriteDrawMode.Tiled; // répétition
+                // La taille du tile est gérée par la taille du sprite en monde (localScale)
+            }
         }
         var deathZone = GameObject.Find("DeathZone");
         if (deathZone != null)
