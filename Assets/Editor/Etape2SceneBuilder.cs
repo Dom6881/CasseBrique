@@ -3,6 +3,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 // (la refonte design #2 utilise les sprites importés RoundedWhite.png / Glow.png)
 
@@ -91,7 +92,13 @@ public static class Etape2SceneBuilder
         if (cam != null) cam.backgroundColor = new Color(0.043f, 0.063f, 0.149f); // fond v2 : #0b1830
 
         // Murs et deathzone : rebondissent / déclenchent
-        var wallTexture = EnsureImportedSprite("Assets/Sprites/WallTexture.png", 64); // texture style A (issue #14)
+        var wallTexture = EnsureImportedSprite("Assets/Sprites/WallTexture.png", 64); // texture style A (issue #14), 64px = 1u
+        // Tailles des murs en unités monde (1 tile = 1u avec PPU=64)
+        var wallSizes = new Dictionary<string, Vector2> {
+            { "MurHaut",   new Vector2(21f, 1f)  },
+            { "MurGauche", new Vector2(1f, 14f)  },
+            { "MurDroit",  new Vector2(1f, 14f)  },
+        };
         foreach (var wallName in new[] { "MurHaut", "MurGauche", "MurDroit" })
         {
             var wall = GameObject.Find(wallName);
@@ -101,10 +108,11 @@ public static class Etape2SceneBuilder
             var sr = wall.GetComponent<SpriteRenderer>();
             if (sr != null)
             {
-                sr.sprite = wallTexture; // texture tiling au lieu de couleur unie
-                sr.color = Color.white; // laisse voir la texture telle quelle
-                sr.drawMode = SpriteDrawMode.Tiled; // répétition
-                // La taille du tile est gérée par la taille du sprite en monde (localScale)
+                sr.sprite = wallTexture;
+                sr.color = Color.white;
+                sr.drawMode = SpriteDrawMode.Tiled;
+                sr.size = wallSizes[wallName]; // taille en unités monde → tiling propre
+                wall.transform.localScale = Vector3.one; // neutralise l'ancien scale
             }
         }
         var deathZone = GameObject.Find("DeathZone");
