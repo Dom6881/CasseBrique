@@ -63,6 +63,23 @@ Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod DiagRunner.
 - L'issue est fermée automatiquement par la PR (`Closes #N` dans la description), après revue et merge.
 - L'issue ne ferme que quand les 4 critères précédents sont remplis.
 
+### 6. Revue de conformité DA + QA (si feature visuelle)
+
+Pour toute PR touchant à l'UI/design, une **revue conjointe automatique** est lancée avant validation humaine :
+
+1. **🎨 DA (`da-conformite`)** + **🧪 QA (`qa-conformite`)** sont spawnés ensemble
+2. Le QA fait un **build local frais** + **DiagRunner** (13 scénarios)
+3. Le DA compare la **maquette validée** (`docs/maquettes/`) avec la **scène sérialisée** et le build
+4. Livrable : rapport dans `docs/qa/rapport-conformite-<feature>.md` avec tableau comparatif :
+   - Élément | Maquette (valeurs exactes) | Production | Conforme ✅/❌ | Correction
+5. **Toute PR visuelle avec des ❌ non arbitrés ne merge pas**
+
+Commande pour lancer la revue :
+```bash
+# Spawn manuel des deux agents, ou:
+./tools/build-and-test.sh   # puis spawn da-conformite + qa-conformite
+```
+
 ---
 
 ## 📋 Checklist copiable (à coller dans la PR)
@@ -80,6 +97,7 @@ Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod DiagRunner.
 - [ ] Build Windows (`Builds/CasseBrique.exe`) régénéré via `./tools/build-and-test.sh` et **testé à la main** (HUD visible, sprites/polices embarqués, Échap OK) — l'exe contient toutes les modifs de la branche
 - [ ] README.md à jour
 - [ ] Maquette `docs/maquettes/` produite par le DA et **validée explicitement par Dom** (PR maquette + review ✅) — si UI/design
+- [ ] **Revue de conformité DA+QA** : rapport `docs/qa/rapport-conformite-*.md` avec 0 ❌ non arbitrés — si UI/design
 - [ ] Issue #N fermée par le merge
 ```
 
