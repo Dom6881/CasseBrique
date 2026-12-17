@@ -42,13 +42,13 @@ public class Brick : MonoBehaviour
                 var go = new GameObject("HitsLabel");
                 go.transform.SetParent(transform, false);
                 go.transform.localPosition = new Vector3(0f, 0f, -0.1f); // devant la brique
-                go.transform.localScale = Vector3.one * 0.005f; // fontSize 66 × 0.005 = 0.33u = 20px
+                go.transform.localScale = Vector3.one * 0.01f;
                 var mr = go.AddComponent<MeshRenderer>();
                 mr.sortingOrder = 10; // devant les briques
                 label = go.AddComponent<TextMesh>();
                 label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); // fallback build-safe (Inter géré via Canvas HUD)
                 if (label.font != null) mr.material = label.font.material;
-                label.fontSize = 66; // 66 × 0.005 = 0.33u = 20px visuel (maquette #13)
+                label.fontSize = 30; label.characterSize = 1f; // 30 × 1 × 0.01 = 0.3u = 18px visuel
                 label.alignment = TextAlignment.Center;
                 label.anchor = TextAnchor.MiddleCenter;
                 label.color = Color.white;
@@ -57,13 +57,13 @@ public class Brick : MonoBehaviour
                 var go2 = new GameObject("HitsLabelOutline");
                 go2.transform.SetParent(transform, false);
                 go2.transform.localPosition = new Vector3(0.01f, -0.01f, -0.002f); // contour décalé en unités locales
-                go2.transform.localScale = Vector3.one * 0.005f;
+                go2.transform.localScale = Vector3.one * 0.01f;
                 var mr2 = go2.AddComponent<MeshRenderer>();
                 mr2.sortingOrder = 9;
                 var label2 = go2.AddComponent<TextMesh>();
                 label2.font = label.font;
                 if (label2.font != null) mr2.material = label2.font.material;
-                label2.fontSize = 66;
+                label2.fontSize = 30; label2.characterSize = 1f;
                 label2.alignment = TextAlignment.Center;
                 label2.anchor = TextAnchor.MiddleCenter;
                 label2.color = new Color(0f, 0f, 0f, 0.45f);
