@@ -31,8 +31,8 @@ public class Brick : MonoBehaviour
             if (sr == null) sr = GetComponent<SpriteRenderer>();
             if (baseColor == default(Color)) baseColor = sr.color;
 
-            // Teinte : facteur linéaire f(h) = 0.5 + (h-1)/18  (10→1.0, 1→0.5) selon maquette #13
-            float f = maxHitPoints > 1 ? 0.5f + (hitPoints - 1f) / (maxHitPoints - 1f) * 0.5f : 1f;
+            // Teinte échelle ABSOLUE 1-10 (maquette #13): f(h) = 0.5 + (h-1)/18
+            float f = 0.5f + (hitPoints - 1f) / 18f;
             f = Mathf.Clamp(f, 0.5f, 1f);
             sr.color = Color.Lerp(baseColor * 0.5f, baseColor, f);
 
@@ -49,7 +49,7 @@ public class Brick : MonoBehaviour
                 rt.sizeDelta = new Vector2(50f, 20f);
                 label = go.AddComponent<UnityEngine.UI.Text>();
                 label.font = font;
-                label.fontSize = 18;
+                label.fontSize = 20; // maquette #13: 20px (was 18)
                 label.fontStyle = FontStyle.Bold;
                 label.alignment = TextAnchor.MiddleCenter;
                 label.color = Color.white;
@@ -57,7 +57,7 @@ public class Brick : MonoBehaviour
                 label.verticalOverflow = VerticalWrapMode.Overflow;
                 var outline = go.AddComponent<UnityEngine.UI.Outline>();
                 outline.effectColor = new Color(0f, 0f, 0f, 0.45f);
-                outline.effectDistance = new Vector2(1.5f, 1.5f);
+                outline.effectDistance = new Vector2(3f, 3f); // contour 3px maquette #13
             }
             label.text = hitPoints.ToString();
         }
